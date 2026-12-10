@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDAK sprint trainer</title>
+<meta name="claude:search" content="A study trainer for the Confluent Certified Developer for Apache Kafka exam. You answer one multiple-choice question at a time in short ten-question sprints with a distraction-free focus mode, get an instant explanation, and missed questions come back on a spaced-repetition schedule. A 60-question timed mock exam gives a score per topic. Progress is drawn as a Kafka partition log of numbered records, with mastery bars per topic and one-screen cheat sheets. Like flashcards or a quiz app for Kafka, Streams, Connect and Schema Registry.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, clear, zero friction for a short attention span
+   IDEA a Kafka partition: every answer is a record appended to your log, your progress is the committed offset
+   PICTURE the live question card, plus a full-width log strip of numbered records (green ok, red miss) ending in a yellow committed-offset marker
+   COLOUR white / night #1a1a19, black ink, concrete #d8d8d4 planes, safety yellow #ffe600 only on the go-button and committed marker
+   TYPE Hanken Grotesk 800 for titles, 400/500 for text
+   LAYOUT laptop: title row, log band, card (2fr) beside topic mastery (1fr), cheat sheets below; phone: title, log, card, mastery, sheets */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f0f0ec);--mute:light-dark(#585854,#a8a8a2);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#c2c2bd,#3d3d3a);--card:light-dark(#fff,#222221);--y:#ffe600;--ok:light-dark(#1b7443,#4fc781);--bad:light-dark(#c2301a,#ff7d66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:800}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;padding-bottom:20px}
+.top p{margin:8px 0 0;color:var(--mute);max-width:56ch}
+.stats{display:flex;gap:28px}
+.stat b{display:block;font-size:32px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px}
+.logband{background:var(--plane);padding-block:18px}
+.loghead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.strip{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.rec{flex:none;width:40px;height:52px;border-radius:3px;display:flex;flex-direction:column;justify-content:space-between;padding:5px 4px;font-size:13px;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.rec.ok{background:var(--ok)}.rec.bad{background:var(--bad)}
+:root .rec{color:light-dark(#fff,#111)}
+.rec i{font-style:normal;font-size:16px;text-align:center}
+.rec.empty{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}
+.commit{flex:none;align-self:stretch;background:var(--y);color:#111;border-radius:3px;padding:6px 10px;font-size:13px;line-height:1.2;font-weight:600;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
+.commit b{font-size:20px}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.qcard{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:clamp(18px,3vw,32px);min-height:460px;display:flex;flex-direction:column}
+.qmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:6px}
+.tbar{height:4px;background:var(--plane);border-radius:2px;margin-bottom:18px;overflow:hidden}
+.tbar div{height:100%;background:var(--ink);transition:width 1s linear}
+.qtext{font-size:clamp(20px,2.4vw,26px);line-height:1.3;font-weight:600;margin:0 0 20px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:5px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.opt kbd{flex:none;width:26px;height:26px;border-radius:4px;display:grid;place-items:center;font:600 14px "Hanken Grotesk",sans-serif;background:var(--plane)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.right kbd{background:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt.wrong kbd{background:var(--bad);color:var(--bg)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:14px 16px;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--plane) 55%,var(--bg))}
+.fb.no{border-color:var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.fb p{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:20px;align-items:center}
+.btn{min-height:48px;padding:10px 20px;font:600 16px "Hanken Grotesk",sans-serif;border-radius:5px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--y);color:#111;border-color:#111}
+.btn:hover{filter:brightness(.95)}
+.hint{color:var(--mute);font-size:14px}
+.big{font-size:clamp(56px,8vw,88px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:8px 0}
+.side h2{margin-top:4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;padding:9px 10px;margin:0 -10px;font:inherit;color:inherit;background:none;border:0;border-radius:5px;cursor:pointer;min-height:44px}
+.mrow:hover{background:var(--plane)}
+.mrow span{font-size:15px;font-weight:500}
+.mrow em{font-style:normal;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{grid-column:1/-1;height:8px;background:var(--plane);border-radius:4px;overflow:hidden}
+.meter div{height:100%;background:var(--ink)}
+.sidebtns{display:grid;gap:8px;margin-top:18px}
+.link{background:none;border:0;padding:8px 0;font:inherit;font-size:14px;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;text-align:left}
+.sheets{border-top:1.5px solid var(--ink)}
+.sheets>.wrap>p{color:var(--mute);margin:-4px 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.sheet{background:var(--plane);border-radius:6px;padding:18px 20px}
+.sheet h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.sheet ul{margin:0;padding-left:18px;font-size:15px;line-height:1.45}
+.sheet li{margin-bottom:6px}
+code{font-size:.92em;overflow-wrap:anywhere;background:color-mix(in srgb,var(--bg) 60%,transparent);padding:0 3px;border-radius:3px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:inherit}
+.focus .logband,.focus .side,.focus .sheets,.focus footer,.focus .top p,.focus .stats{display:none}
+.focus .main{grid-template-columns:minmax(0,1fr);max-width:820px}
+.focus .qcard{min-height:0}
+.row .link{margin-left:auto}
+.row .link+.link{margin-left:12px}
+.xh{font-size:18px;margin:20px 0 8px}
+.xrows{display:grid;gap:8px}
+.xrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.xrow span{font-weight:500}
+.xrow em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.xmiss{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.xmiss summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.xm{padding:10px 0;border-bottom:1px solid var(--line)}
+.xm p{margin:2px 0}
+.xq{font-weight:600}
+@media(prefers-reduced-motion:reduce){.tbar div{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div><h1>CCDAK sprint trainer</h1>
+  <p>Ten questions, about five minutes, drawn from a bank of over 150. You get an explanation straight away, and any question you miss comes back at the end of the sprint. Keys: 1–4 to answer, Enter for the next one, Esc to show the whole page.</p></div>
+  <div class="stats"><div class="stat"><b id="sN">0</b><span>answered</span></div><div class="stat"><b id="sA">–</b><span>accuracy</span></div><div class="stat"><b id="sM">0</b><span>due today</span></div></div>
+</div></header>
+<section class="logband band"><div class="wrap">
+  <div class="loghead"><span>Your study log: every answer is appended as a record</span><span id="logNote"></span></div>
+  <div class="strip" id="strip" aria-label="Recent answers"></div>
+</div></section>
+<main class="band"><div class="wrap main">
+  <section class="qcard" id="card" aria-live="polite"></section>
+  <aside class="side">
+    <h2>Mastery by topic</h2>
+    <div id="mastery"></div>
+    <div class="sidebtns">
+      <button class="btn go" id="bSprint">New mixed sprint</button>
+      <button class="btn" id="bMiss">Review due today</button>
+      <button class="btn" id="bExam">Mock exam: 60 questions, 90 min</button>
+      <button class="link" id="bReset">Reset all progress</button>
+    </div>
+    <p class="hint">Tap a topic to drill only that topic. Right answers come back after 1, 3, 7, 16 and 35 days; misses and guesses come back the same day. Progress is saved in this browser only.</p>
+  </aside>
+</div></main>
+<section class="band sheets"><div class="wrap">
+  <h2>One-screen cheat sheets</h2>
+  <p>Read one card when you can't face a quiz. Each card fits in about two minutes.</p>
+  <div class="grid" id="sheets"></div>
+</div></section>
+<footer class="band"><div class="wrap">All questions and explanations are original and written to match the standard exam topics. They are not copied from the real exam. Facts follow the Apache Kafka and Confluent documentation. Check the current exam format at <a href="https://www.confluent.io/certification/">confluent.io/certification</a>.<br>Not affiliated with, endorsed by, or sponsored by Confluent, Inc. or the Apache Software Foundation. Confluent and CCDAK are trademarks of Confluent, Inc.; Apache Kafka is a trademark of the Apache Software Foundation. MIT licensed.</div></footer>
+<script>
+{
+const T={fund:"Fundamentals",prod:"Producers",cons:"Consumers",stor:"Topics & storage",str:"Kafka Streams",con:"Kafka Connect",sr:"Schema Registry",ksql:"ksqlDB",ops:"Security",mon:"Monitoring",cli:"CLI & admin",rest:"REST Proxy"};
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* first option is the correct one; options are shuffled when shown */
+const RAW=[
+["fund","Kafka guarantees message order...",["within a single partition","across all partitions of a topic","across a whole consumer group","only when acks=all"],"Order is per partition. Same key means same partition, so you get ordering per key."],
+["fund","Topic with RF=3, min.insync.replicas=2, producer acks=all. How many replicas can be down while producers keep writing?",["1","0","2","3"],"You need 2 in-sync replicas. With 3 you can lose 1. Lose 2 and producers get NotEnoughReplicasException."],
+["fund","The ISR (in-sync replicas) is...",["the replicas fully caught up with the leader","every replica assigned to the partition","replicas placed on different racks","the followers that serve consumer reads"],"A follower that lags longer than replica.lag.time.max.ms drops out of the ISR."],
+["fund","By default, producers and consumers talk to which replica of a partition?",["the leader","any in-sync follower","the controller","a random replica"],"Followers only replicate. Fetching from a follower is opt-in (rack-aware fetching with client.rack)."],
+["fund","unclean.leader.election.enable=true means...",["an out-of-sync replica may become leader: availability over durability","only ISR members can become leader","leader election is disabled","the controller picks the least loaded broker"],"The partition comes back online, but you can lose messages that were committed."],
+["fund","In KRaft mode, cluster metadata is stored...",["in a Raft-replicated metadata log managed by controller nodes","in ZooKeeper znodes","in the __consumer_offsets topic","in each broker's server.properties"],"KRaft replaced ZooKeeper. The metadata log is __cluster_metadata. Kafka 4.0 removed ZooKeeper support."],
+["fund","Can you reduce a topic from 6 partitions to 3?",["No, you can only add partitions","Yes, with kafka-topics --alter","Yes, but only if the topic is empty","Yes, if compaction is off"],"To shrink, create a new topic and copy the data across."],
+["fund","You add partitions to a topic that uses message keys. What goes wrong?",["The key-to-partition mapping changes, so per-key ordering breaks between old and new data","Nothing, old data is rehashed automatically","Existing records are moved to the new partitions","Producers stop until a rebalance finishes"],"partition = hash(key) % partitionCount. Existing records stay where they are."],
+["fund","What is the maximum replication factor in a 3-broker cluster?",["3","2","5","Unlimited"],"Each replica of a partition must be on a different broker."],
+["fund","Where are committed consumer offsets stored?",["In the internal __consumer_offsets topic","In ZooKeeper","On the consumer's local disk","In the _schemas topic"],"It's a compacted internal topic, keyed by group, topic and partition."],
+["fund","What does the controller do?",["Elects partition leaders and manages cluster metadata","Serves all fetch requests","Stores consumer offsets","Assigns partitions to consumers in a group"],"Consumer partition assignment is done by the group coordinator together with the group leader, not by the controller."],
+["prod","With acks=all, the leader acknowledges once...",["all in-sync replicas have the record","all replicas have it, in-sync or not","the leader has written it to disk","a consumer has read it"],"acks=all together with min.insync.replicas is what gives you durability."],
+["prod","acks=0 gives you...",["highest throughput and no delivery guarantee","at-least-once delivery","exactly-once delivery","leader confirmation with low latency"],"The producer doesn't wait for any response, so it never learns about failures."],
+["prod","A record has a non-null key. The default partitioner chooses its partition by...",["murmur2 hash of the key modulo the partition count","round robin","the least-loaded partition","the partition with the most in-sync replicas"],"The same key always goes to the same partition, as long as the partition count doesn't change."],
+["prod","Records with a null key (Kafka 3.x and later default) are sent...",["to one partition until the batch is full, then to the next (sticky)","always to partition 0","strictly one record per partition in turn","to a random partition for every record"],"Sticky partitioning makes bigger batches than per-record round robin, so throughput is better."],
+["prod","enable.idempotence=true protects against...",["duplicate records caused by producer retries","duplicate processing in consumers","lost messages when acks=0","schema mismatches"],"The broker drops duplicates using the producer ID and per-partition sequence numbers. It's on by default since Kafka 3.0."],
+["prod","An idempotent producer requires...",["acks=all and max.in.flight.requests.per.connection ≤ 5","acks=1 and retries=0","a transactional.id","max.in.flight.requests.per.connection = 1"],"Order is kept even with up to 5 in-flight requests, because sequence numbers let the broker reorder them."],
+["prod","To raise producer throughput, you typically...",["increase linger.ms and batch.size and turn on compression","set acks=all and linger.ms=0","lower buffer.memory","turn off batching"],"Bigger batches mean fewer requests, and compression works better on bigger batches."],
+["prod","Producer compression is applied...",["per batch on the producer; consumers decompress","per message on the broker","only on the broker","only to Avro data"],"The broker keeps the data compressed when the topic's compression.type=producer (the default)."],
+["prod","What must you set to use producer transactions?",["transactional.id","isolation.level=read_committed on the producer","enable.idempotence=false","acks=1"],"Then call initTransactions(), beginTransaction(), send() and commitTransaction(). Setting transactional.id also turns on idempotence."],
+["prod","In an exactly-once consume-transform-produce loop, how are the input offsets committed?",["producer.sendOffsetsToTransaction() inside the transaction","consumer.commitSync() after commitTransaction()","with auto commit","automatically by the broker"],"The offsets and the output records are committed together, atomically."],
+["prod","Which exception is NOT retriable?",["RecordTooLargeException","NotEnoughReplicasException","LeaderNotAvailableException","NetworkException"],"Retrying won't make the record smaller. Raise max.request.size or the topic's max.message.bytes instead."],
+["prod","delivery.timeout.ms limits...",["the total time to report success or failure of a send(), retries included","how long send() blocks when the buffer is full","the time between batches","how long a consumer poll takes"],"Default 2 minutes. It must be at least linger.ms + request.timeout.ms."],
+["prod","send() blocks for up to max.block.ms when...",["the buffer is full or metadata is unavailable","the broker is slow to acknowledge","the batch isn't full yet","compression is on"],"Otherwise send() is asynchronous and returns a Future. Pass a callback to handle the result."],
+["prod","Records over 1 MB are rejected. What do you raise?",["The topic's max.message.bytes and the producer's max.request.size (plus consumer fetch sizes)","Only batch.size","linger.ms","Only buffer.memory"],"The broker-wide default is message.max.bytes, about 1 MB."],
+["cons","A topic has 4 partitions and a group has 6 consumers. What happens?",["4 consumers get one partition each and 2 sit idle","All 6 share the partitions","2 consumers get two partitions each","The group refuses to start"],"Within a group, each partition goes to at most one consumer."],
+["cons","Two apps with different group.id values read the same topic. Then...",["each group gets every message","the messages are split between the groups","the second group waits for the first","only the first group reads"],"Consumers in one group share the work like a queue. Separate groups each get everything (publish-subscribe)."],
+["cons","When does auto.offset.reset apply?",["When the group has no committed offset, or it is out of range","On every restart","After every rebalance","When lag passes a threshold"],"earliest = start of the log, latest = only new records (the default), none = throw an exception."],
+["cons","Processing a batch takes longer than max.poll.interval.ms. What happens?",["The consumer is treated as failed, leaves the group and a rebalance happens","The broker slows down the producers","The heartbeat thread keeps it alive anyway","The records are skipped"],"Fix it by lowering max.poll.records or raising max.poll.interval.ms (default 5 minutes)."],
+["cons","Committing offsets AFTER processing gives you...",["at-least-once","at-most-once","exactly-once","no guarantee at all"],"If the app crashes after processing but before the commit, those records are processed again. Committing first gives at-most-once."],
+["cons","How does commitAsync() differ from commitSync()?",["commitAsync doesn't retry on failure; commitSync retries until it succeeds or hits a fatal error","commitAsync retries forever","commitSync is fire-and-forget","There is no difference"],"A common pattern: commitAsync() inside the loop, then commitSync() on shutdown."],
+["cons","Which offset should you commit?",["The next one to read: last processed offset + 1","The last processed offset","Always 0","The high watermark"],"After a restart, the consumer starts reading at the committed offset."],
+["cons","What does the CooperativeStickyAssignor give you?",["Incremental rebalances: consumers keep the partitions they aren't losing","Exactly-once delivery","No more heartbeats","Balancing by message size"],"Eager rebalancing revokes every partition first (stop-the-world). Cooperative rebalancing only moves what has to move."],
+["cons","Setting group.instance.id enables...",["static membership: a quick restart doesn't trigger a rebalance","joining several groups with one consumer","transactions","rack-aware fetching"],"A rebalance happens only if the member stays away longer than session.timeout.ms."],
+["cons","Is KafkaConsumer thread-safe?",["No. wakeup() is the only method you can safely call from another thread","Yes, fully","Only poll() is thread-safe","Only when auto commit is on"],"The usual model is one consumer per thread. wakeup() makes a blocked poll() throw WakeupException so you can shut down cleanly."],
+["cons","Which setting detects a consumer process that has died?",["session.timeout.ms (heartbeats stop arriving)","max.poll.records","fetch.min.bytes","auto.commit.interval.ms"],"Heartbeats come from a background thread. Keep heartbeat.interval.ms at about a third of session.timeout.ms or less (default 45 s)."],
+["cons","To skip records from aborted transactions, the consumer sets...",["isolation.level=read_committed","enable.auto.commit=false","auto.offset.reset=latest","acks=all"],"The default, read_uncommitted, also returns records from aborted transactions."],
+["cons","How do you re-read a partition starting at offset 100?",["consumer.seek(partition, 100)","Set group.id to 100","Set auto.offset.reset=100","Restart the broker"],"Or run kafka-consumer-groups --reset-offsets while the group is inactive."],
+["cons","Consumer lag is...",["the log end offset minus the consumer's committed (or current) offset","the time between produce and consume","consumers minus partitions","RF minus ISR size"],"Check it with kafka-consumer-groups --describe, or the records-lag-max metric."],
+["cons","A consumer can read records only up to...",["the high watermark (replicated to all in-sync replicas)","the leader's log end offset","the last segment boundary","the committed offset of other groups"],"Records past the high watermark aren't fully replicated yet, so consumers can't see them."],
+["stor","cleanup.policy=compact keeps...",["at least the latest value for each key","only records from the last 7 days","only the newest segment","the first value for each key"],"Older values for a key are removed eventually. Offsets and order never change."],
+["stor","How do you delete a key from a compacted topic?",["Send a record with that key and a null value (a tombstone)","Send a record with an empty key","Send a DELETE admin request","Send a record with a negative offset"],"Tombstones are kept for delete.retention.ms so consumers have time to see the delete."],
+["stor","What is the default retention.ms?",["7 days","1 day","Forever","30 days"],"604800000 ms. retention.ms=-1 means no time limit."],
+["stor","Retention and compaction never touch...",["the active segment","the oldest segment","segments that contain keys","compressed batches"],"Data can only be deleted or compacted after its segment closes (segment.ms or segment.bytes)."],
+["stor","A producer uses acks=1 on a topic with min.insync.replicas=2. What happens?",["min.insync.replicas has no effect; only acks=all enforces it","Every write fails","It behaves like acks=all","Consumers block"],"min.insync.replicas only matters for acks=all producers."],
+["stor","retention.bytes is applied...",["per partition","to the whole topic","per broker","to the whole cluster"],"A topic with 10 partitions and retention.bytes=1 GB can hold about 10 GB."],
+["str","A KTable represents...",["a changelog: the latest value for each key (upserts)","an append-only stream of independent events","a full copy of a topic on every instance","a window of events"],"In a KStream every record is a separate event. In a KTable a record is an update to its key, and a null value deletes it."],
+["str","When do you use a GlobalKTable?",["For a small table copied in full to every instance, so you can join without co-partitioning","When data is too big for one instance","For windowed aggregations","To write to an external database"],"A GlobalKTable join can also look up by a key taken from the stream's value."],
+["str","A KStream-KStream join must be...",["windowed","non-windowed","against a GlobalKTable","stateless"],"Streams never end, so a window limits which records can match."],
+["str","For a join, co-partitioning means...",["both inputs have the same number of partitions and the same keying","both inputs use the same topic","both have the same replication factor","both have the same retention"],"Otherwise Streams fails at startup, or you have to repartition one side first."],
+["str","Which of these can create a repartition topic?",["selectKey() followed by groupByKey()","mapValues()","filter()","peek()"],"Changing the key flags the stream for repartitioning before the next stateful step. Use mapValues() when the key stays the same."],
+["str","The input topic has 8 partitions. What is the maximum parallelism of the Streams app?",["8 tasks, so at most 8 threads in total do work","Unlimited","1 per instance","The number of brokers"],"Extra threads or instances just sit idle."],
+["str","What is application.id used for?",["The consumer group id and the prefix of internal topics","Only the transactional.id","The client.id","The name of the output topic"],"If you change it, the app starts from scratch with a new group and new state."],
+["str","Where do stateful operations keep their state by default?",["RocksDB on local disk, backed by a changelog topic","Only in an in-memory HashMap","ZooKeeper","An external Redis"],"After a failure, the state is rebuilt from the changelog topic."],
+["str","How do you turn on exactly-once in Kafka Streams?",["processing.guarantee=exactly_once_v2","enable.idempotence on the consumer","acks=all only","isolation.level=read_uncommitted"],"It uses transactions under the hood and needs brokers on 2.5 or later."],
+["str","Fixed-size windows that don't overlap are called...",["tumbling","hopping","session","sliding"],"Hopping windows have a fixed size and overlap (advance < size). Session windows are separated by gaps of inactivity."],
+["str","Session windows are defined by...",["an inactivity gap","a fixed size","a fixed advance","wall-clock time"],"Each key gets its own sessions. Two sessions merge when a record arrives within the gap."],
+["str","How do you unit-test a topology without a running broker?",["With TopologyTestDriver","Only with EmbeddedKafkaCluster","With MockProducer","With kafka-console-producer"],"Feed records through a TestInputTopic and read results from a TestOutputTopic."],
+["str","What does num.standby.replicas do?",["Keeps warm copies of state stores on other instances for faster failover","Replicates the input topics","Sets the RF of output topics","Sets the number of stream threads"],"Without standbys, a new instance has to replay the whole changelog."],
+["str","Which operation is stateless?",["filter","count","aggregate","reduce"],"count, aggregate, reduce, joins and windowing all need state stores."],
+["str","What does the grace period on a window control?",["How long late (out-of-order) records are still accepted into a closed window","How often results are emitted","The window size","How long state is kept on disk after shutdown"],"Records that arrive after window end + grace are dropped."],
+["con","What does a source connector do?",["Pulls data from an external system into Kafka","Writes Kafka data to an external system","Transforms records in Kafka Streams","Registers schemas"],"A sink connector does the opposite."],
+["con","In distributed mode, where does Connect store connector configs, offsets and status?",["In Kafka topics","In a local file","In ZooKeeper","In Schema Registry"],"config.storage.topic, offset.storage.topic and status.storage.topic. Standalone mode keeps offsets in a local file."],
+["con","How do you manage connectors in distributed mode?",["Through the REST API (default port 8083)","With kafka-topics.sh","By editing worker properties and restarting","Through Schema Registry"],"For example, POST /connectors with a JSON config."],
+["con","What does tasks.max set?",["The maximum number of tasks a connector can split its work into","The number of workers","The number of partitions","The number of retries"],"A connector may create fewer tasks, for example a JDBC source reading a single table."],
+["con","Single Message Transforms (SMTs) are for...",["light per-record changes, such as renaming a field or routing to another topic","joins and aggregations","schema evolution","batch processing"],"For heavier logic, use Kafka Streams or ksqlDB."],
+["con","What do converters do?",["Translate between Connect's internal data format and the bytes stored in Kafka","Connect to external systems","Transform records","Partition the data"],"For example AvroConverter, JsonConverter and StringConverter, set with key.converter and value.converter."],
+["con","How do you send bad records from a sink connector somewhere else instead of killing the task?",["errors.tolerance=all plus errors.deadletterqueue.topic.name","tasks.max=0","errors.retry.timeout=0 only","cleanup.policy=compact"],"The dead letter queue (DLQ) is available only for sink connectors."],
+["con","What happens when you add a worker to a distributed Connect cluster?",["A rebalance spreads the connectors and tasks across workers","Nothing until you restart","tasks.max doubles","It needs a new group.id"],"Workers with the same group.id form one cluster."],
+["sr","What is Schema Registry's default compatibility mode?",["BACKWARD","FORWARD","FULL","NONE"],"BACKWARD lets you rewind consumers and re-read old data with the new schema."],
+["sr","BACKWARD compatibility means...",["consumers using the new schema can read data written with the old one","old consumers can read new data","both directions work","no checks are made"],"So you upgrade consumers first. Allowed changes: delete fields, add fields that have defaults."],
+["sr","Which change is FORWARD compatible?",["Adding a new field","Deleting a field that has no default","Renaming a field","Changing a field from string to int"],"Old readers ignore new fields. You can only delete a field if it has a default. Upgrade producers first."],
+["sr","How is BACKWARD_TRANSITIVE different from BACKWARD?",["It checks against all previous versions, not just the latest","It allows breaking changes","It checks only the first version","It also checks forward"],"The same applies to FORWARD_TRANSITIVE and FULL_TRANSITIVE."],
+["sr","What is the wire format of a record serialized with Confluent's serializers?",["Magic byte 0, a 4-byte schema ID, then the payload","The full schema JSON, then the payload","The schema name, then the payload","The payload, then the schema ID"],"The schema itself never travels with the message, only its ID."],
+["sr","Where does Schema Registry store schemas?",["In the compacted _schemas Kafka topic","In ZooKeeper","On each broker's disk","Only in the producer's cache"],"Schema Registry is stateless apart from that topic."],
+["sr","With the default naming strategy, what is the value schema subject for the topic orders?",["orders-value","orders","value-orders","orders.avsc"],"That's TopicNameStrategy. The other strategies are RecordNameStrategy and TopicRecordNameStrategy."],
+["sr","How often does the producer's serializer call Schema Registry?",["Once per schema, then it caches the ID","On every send()","Never","On every poll()"],"Deserializers also cache schemas by ID."],
+["ksql","EMIT CHANGES turns a query into...",["a push query that streams results continuously","a pull query that returns the current state","a batch query","a query that deletes rows"],"A pull query (without EMIT CHANGES) returns the current state and ends."],
+["ksql","CREATE STREAM x AS SELECT ... creates...",["a persistent query and a new backing Kafka topic","a one-off query","a view with no topic","a Connect connector"],"It keeps running on the ksqlDB server until you terminate it."],
+["ksql","In ksqlDB, a TABLE differs from a STREAM because...",["a TABLE holds the latest value per key; a STREAM is immutable events","they are the same","a STREAM is mutable","a TABLE has no key"],"These match KTable and KStream in Kafka Streams."],
+["ops","Which setting encrypts data between clients and brokers?",["TLS (security.protocol=SSL or SASL_SSL)","ACLs","SASL/PLAIN on its own","min.insync.replicas"],"SASL handles authentication, ACLs handle authorization, and TLS handles encryption."],
+["ops","What controls which principal is allowed to write to topic X?",["ACLs","TLS","SASL","Quotas"],"For example: kafka-acls --add --allow-principal User:app --operation Write --topic X"],
+["ops","Which broker metric tells you most about replication health?",["UnderReplicatedPartitions","BytesInPerSec","RequestsPerSec","NetworkProcessorAvgIdlePercent"],"It should be 0. Anything above 0 means replicas are falling behind or brokers are down."],
+["ops","Which command shows the lag of a consumer group?",["kafka-consumer-groups --describe --group g","kafka-topics --describe","kafka-console-consumer --lag","kafka-configs --describe"],"It lists current offset, log end offset and lag for each partition."],
+["fund","A KRaft node has process.roles=broker,controller. This is called...",["combined mode: fine for development, but production should run separate controller nodes","dedicated mode, the production recommendation","ZooKeeper migration mode","an invalid setting"],"In production, a separate controller quorum keeps metadata work isolated from data traffic."],
+["fund","Why do KRaft controller quorums have an odd size, like 3 or 5?",["A majority must be alive: 3 survive 1 failure, 5 survive 2","Raft only works with prime numbers","Each controller owns a third of the partitions","It's only a licensing rule"],"A quorum of 4 still tolerates only 1 failure, so the extra node adds cost but no safety."],
+["fund","A majority of KRaft controllers is down. What is the main effect?",["No metadata change can be committed: no leader elections, no topic or config changes","All data on brokers is deleted","Brokers elect a new controller among themselves","The cluster switches back to ZooKeeper"],"Raft needs a majority to commit anything to the metadata log."],
+["fund","What must you do before you start a brand new KRaft node for the first time?",["Format its log directory with kafka-storage format and the cluster ID","Register it in ZooKeeper","Run kafka-topics --bootstrap","Nothing, it formats itself"],"Generate an ID with kafka-storage random-uuid, then run kafka-storage format -t <id> -c server.properties."],
+["fund","Which tool shows the KRaft quorum leader, voters and replication lag?",["kafka-metadata-quorum describe --status","kafka-topics --describe","kafka-configs --describe","zookeeper-shell"],"Use --replication to see each voter's lag."],
+["fund","When does a broker lose zero-copy transfer (sendfile) when serving consumers?",["When TLS encryption is on","When compression is on","When acks=all","When the topic is compacted"],"Zero-copy sends file bytes straight to the socket. TLS has to encrypt in user space first. Compressed batches are sent unchanged, so compression doesn't block it."],
+["fund","A producer writes to a topic that doesn't exist and auto.create.topics.enable=false. What happens?",["send() waits for metadata, then fails with a timeout after max.block.ms","The topic is created with broker defaults","The record goes to a dead letter topic","The broker buffers it until the topic exists"],"The broker answers that the topic is unknown, so the producer never gets metadata for it."],
+["fund","A topic is auto-created. Which settings does it get?",["The broker defaults num.partitions and default.replication.factor","3 partitions and RF 3, always","The settings of the most recently created topic","Whatever the producer asks for"],"Both broker defaults are 1. Production clusters usually turn auto-creation off."],
+["fund","A topic has 6 partitions and RF=3. How many partition replicas exist in total?",["18","6","9","3"],"6 partitions × 3 replicas each. The cluster spreads them so no broker holds two copies of the same partition."],
+["stor","A broker sets both log.retention.ms and log.retention.hours. Which wins?",["log.retention.ms","log.retention.hours","Whichever is smaller","Whichever is larger"],"Precedence: ms, then minutes, then hours. The default is 168 hours (7 days)."],
+["stor","How do you set 2-week retention on one topic only?",["kafka-configs --alter --entity-type topics --entity-name t --add-config retention.ms=1209600000","Change log.retention.hours in server.properties","kafka-topics --retention 14d","Restart the broker with --retention"],"A topic-level config overrides the broker default, with no restart needed."],
+["stor","When does a broker start (roll) a new segment for a partition?",["When the active segment hits segment.bytes (1 GB default) or gets older than segment.ms (7 days default)","Every hour","When retention expires","When a consumer commits"],"Only closed segments can be deleted or compacted, so small segments make retention more precise."],
+["stor","What does cleanup.policy=compact,delete do?",["Compacts by key AND deletes segments that are past retention","Only compacts","It's an invalid value","Deletes only the tombstones"],"Useful for a keyed topic where old keys should also expire."],
+["stor","What is the default cleanup.policy?",["delete","compact","compact,delete","none"],"Internal topics like __consumer_offsets use compact."],
+["prod","Without idempotence, max.in.flight.requests.per.connection > 1 and retries on. What can happen?",["Records can end up out of order after a retry","Duplicates become impossible","Throughput drops to zero","Nothing changes"],"Batch 1 fails, batch 2 succeeds, then the retry of batch 1 lands after it. Idempotence prevents this."],
+["prod","Which producer settings are mandatory?",["bootstrap.servers, key.serializer, value.serializer","acks, retries, linger.ms","client.id, group.id","transactional.id, acks"],"Everything else has a default."],
+["prod","What is client.id good for?",["Telling clients apart in broker logs, metrics and quotas","Ensuring exactly-once","Choosing the partition","Joining a consumer group"],"Clients can share a client.id. They then share quotas and look like one client in metrics."],
+["prod","acks=all, retries at maximum, RF=3 but min.insync.replicas=1. Can you lose data?",["Yes: if the leader is the only in-sync replica and fails, acknowledged records can be lost","Never, acks=all always prevents loss","Only with acks=0","Only if compaction is on"],"acks=all waits for the ISR, and the ISR can shrink to just the leader. Set min.insync.replicas=2."],
+["prod","What is the default acks value since Kafka 3.0?",["all","1","0","none"],"It changed from 1 to all, together with idempotence on by default."],
+["cons","2 consumers, topics T1 and T2 with 3 partitions each, RangeAssignor. How are partitions split?",["C1 gets 4, C2 gets 2","3 and 3","6 and 0","5 and 1"],"Range assigns topic by topic: 2+1 for each topic, and C1 wins both times. RoundRobin would give 3 and 3."],
+["cons","How does assign() differ from subscribe()?",["assign() picks partitions by hand, with no group rebalancing","assign() joins a consumer group","subscribe() can't use regex","They are the same"],"With assign() you still commit offsets under group.id if you want, but there is no rebalancing."],
+["cons","What does __consumer_offsets contain?",["Committed offsets and consumer group metadata","The records themselves","Schemas","ACLs"],"It is compacted, keyed by group, topic and partition."],
+["cons","Which of these triggers a consumer group rebalance?",["A consumer joining, leaving or failing, or partitions added to a subscribed topic","A producer restarting","An offset commit","A retention cleanup"],"Rebalances pause consumption, at least partly, so keep them rare."],
+["cons","What is the default max.poll.records?",["500","1","100","Unlimited"],"Lower it if processing one batch risks going over max.poll.interval.ms."],
+["cons","Safe way to process records in parallel with one topic?",["One consumer per thread, or one polling thread that hands records to workers and commits carefully","Share one KafkaConsumer between threads","Call poll() from several threads","Use several group.ids on one consumer"],"With a worker pool, only commit offsets once the records before them are done."],
+["cons","With isolation.level=read_committed, a consumer reaches an open transaction. Then...",["it stops at the last stable offset and waits until the transaction commits or aborts","it reads the records anyway","it skips them for good","it throws an exception"],"The last stable offset (LSO) is the first offset of the oldest open transaction."],
+["cons","Kafka 4.x share groups (KIP-932, Queues for Kafka) allow...",["several consumers to read the same partition and acknowledge records one by one","exactly-once without transactions","consumers to write records","bigger messages"],"Unlike consumer groups, you can have more consumers than partitions. This is a newer feature, so check if your exam version covers it."],
+["str","Kafka Streams is...",["a Java library embedded in your app; there is no separate processing cluster","a cluster you deploy next to Kafka","a SQL server","a Python framework"],"Scale by running more instances of your app. JVM languages like Scala and Kotlin work too."],
+["str","DSL vs Processor API?",["The DSL gives high-level operations (map, join, aggregate); the Processor API gives low-level control of each record and state store","They are the same","The Processor API is SQL","The DSL can't do state"],"You can mix them, for example with process() inside the DSL."],
+["str","How are default serdes set in Kafka Streams?",["default.key.serde and default.value.serde, or per step with Consumed, Produced and Grouped","Only with key.serializer","Through Schema Registry only","They can't be set"],"A wrong serde usually shows up as a SerializationException or ClassCastException at runtime."],
+["str","Which fits a KTable best?",["Each user's current shipping address","Each page click","Each payment","Each sensor reading"],"A KTable is for the latest value per key. Events that each matter on their own belong in a KStream."],
+["str","A Streams app with large state restarts slowly in a container. What helps?",["Keep state.dir on a persistent volume and/or add standby replicas","Increase linger.ms","Use more partitions on the output topic","Turn off changelogs"],"Otherwise each restart rebuilds RocksDB from the changelog topic."],
+["con","You want to export a topic to S3 for long-term storage. Simplest option?",["An S3 sink connector","A Kafka Streams app","A source connector","A ksqlDB pull query"],"Connect is the tool for moving data in and out. Streams and ksqlDB are for processing."],
+["con","You need running totals computed from one topic and written to another. Best tool?",["Kafka Streams or ksqlDB","Kafka Connect","Schema Registry","REST Proxy"],"Connect only moves data, plus light SMTs. It doesn't aggregate."],
+["con","A JDBC source connector copies 3 tables with tasks.max=5. How many tasks run?",["3, at most one per table","5","1","15"],"The connector splits work by table. With tasks.max=2, the 3 tables are shared between 2 tasks."],
+["con","What does the connect-offsets topic store?",["Source connector positions, such as the last row or ID read","Sink connector consumer offsets","Connector configs","Task status"],"Sink connectors commit offsets to a normal consumer group called connect-<connector name>."],
+["con","A worker in a distributed Connect cluster dies. Then...",["its connectors and tasks are rebalanced onto the remaining workers","its tasks are lost until it comes back","the whole cluster stops","you must recreate the connectors"],"Configs and offsets are in Kafka topics, so another worker can carry on."],
+["con","You need every insert, update AND delete from PostgreSQL in Kafka. Best fit?",["A log-based CDC source connector such as Debezium","A JDBC source connector polling the table","A sink connector","A Streams app querying the DB"],"Polling with a query can't see deletes and can miss quick changes. CDC reads the database's transaction log."],
+["sr","Which client setting points serializers to Schema Registry?",["schema.registry.url","bootstrap.servers","registry.endpoint","kafkastore.topic"],"kafkastore.topic is set on the registry server, and names its storage topic (_schemas)."],
+["sr","How do you change the compatibility of one subject?",["PUT /config/{subject} with the new level","POST /subjects/{subject}","DELETE /config","Restart the registry"],"PUT /config without a subject changes the global default."],
+["sr","How do you fetch the latest schema of a subject?",["GET /subjects/{subject}/versions/latest","GET /schemas/latest","POST /subjects/{subject}","GET /config/{subject}"],"GET /schemas/ids/{id} fetches a schema by its ID."],
+["sr","You register a schema that breaks the subject's compatibility rule. What happens?",["The registry rejects it with HTTP 409, so the producer can't serialize","It's registered with a warning","The old schema is deleted","Compatibility changes to NONE"],"Test first with POST /compatibility/subjects/{subject}/versions/latest."],
+["sr","Under BACKWARD, you add a field with no default. What happens?",["It's rejected: the new reader can't fill that field when reading old data","It's accepted","It's accepted only for Protobuf","The field becomes optional automatically"],"Give the new field a default (often null in a union) and it passes."],
+["sr","You change an Avro field from int to string. Is that compatible?",["No. Only promotions such as int→long or int→double are allowed","Yes, always","Only under FORWARD","Only for keys"],"Avro also lets string and bytes convert into each other."],
+["sr","Which formats does Confluent Schema Registry support?",["Avro, Protobuf and JSON Schema","Avro only","Avro and XML","Parquet and ORC"],"Avro is the original and most common one."],
+["sr","How does Schema Registry stay highly available?",["Run several instances; one primary handles writes and the others forward to it","Each instance has its own separate schemas","It uses ZooKeeper replication only","It can't be made HA"],"The data is safe in the _schemas topic. Any instance can serve reads."],
+["ksql","CREATE STREAM s (...) WITH (KAFKA_TOPIC='t', VALUE_FORMAT='JSON'), without AS SELECT, does what?",["Registers a stream over an existing topic; no query runs","Starts a persistent query","Copies the topic","Deletes the topic"],"It only adds metadata. Add PARTITIONS=n to create the topic if it doesn't exist."],
+["ksql","How do you stop a persistent query?",["TERMINATE <query_id>","DROP QUERY","KILL QUERY","STOP <query_id>"],"Use SHOW QUERIES to find the ID. DROP STREAM fails while a query still writes to it."],
+["ksql","What does PARTITION BY do in CREATE STREAM ... AS SELECT?",["Changes the key, writing the output repartitioned by the new key","Sets the partition count","Filters partitions","Creates windows"],"Use it before joins when the key doesn't match."],
+["ksql","How do you turn a stream into a table?",["CREATE TABLE ... AS SELECT ... GROUP BY with an aggregate","CONVERT STREAM TO TABLE","ALTER STREAM ... AS TABLE","You can't"],"An aggregate per key is exactly what a table holds."],
+["ksql","How do you write a hopping window in ksqlDB?",["WINDOW HOPPING (SIZE 1 HOUR, ADVANCE BY 10 MINUTES)","WINDOW TUMBLING (ADVANCE 10 MINUTES)","WINDOW SESSION (SIZE 1 HOUR)","HOP 10 MINUTES"],"TUMBLING takes SIZE only. SESSION takes an inactivity gap."],
+["ksql","Which statements write to Kafka topics?",["INSERT INTO and CREATE STREAM ... AS SELECT","SELECT ... EMIT CHANGES","DESCRIBE","SHOW TOPICS"],"A push query sends results to the client, not to a topic."],
+["ops","What is the default security.protocol for clients?",["PLAINTEXT","SSL","SASL_SSL","SASL_PLAINTEXT"],"The four values: PLAINTEXT, SSL, SASL_PLAINTEXT, SASL_SSL."],
+["ops","Keystore vs truststore?",["The keystore holds your own certificate and private key; the truststore holds the CA certificates you trust","They are the same file","The truststore holds passwords","The keystore holds ACLs"],"Clients need a truststore to check brokers. They need a keystore only for mutual TLS."],
+["ops","What does ssl.client.auth=required on a broker do?",["Clients must present a certificate (mutual TLS)","It turns off TLS","It forces SASL","It enables ACLs"],"Other values: requested (optional) and none (the default)."],
+["ops","What does sasl.jaas.config contain?",["The login module and credentials for SASL","The ACL list","The truststore path","The broker list"],"For example: ScramLoginModule required username=... password=...;"],
+["ops","Which SASL mechanism uses Kerberos?",["GSSAPI","PLAIN","SCRAM-SHA-512","OAUTHBEARER"],"Set it with sasl.mechanism. With Kerberos you also set sasl.kerberos.service.name."],
+["ops","A consumer group needs to read topic t. Which ACLs does it need?",["Read on topic t and Read on the consumer group","Write on topic t","Read on topic t only","Describe on the cluster"],"Producers need Write on the topic, plus IdempotentWrite or transactional ID rights in some setups."],
+["ops","A client does something its ACLs don't allow. What happens?",["It gets an authorization error, such as TopicAuthorizationException","The request is silently dropped","The broker disconnects every client","It is allowed but logged"],"Broker authorizer logs record the denials."],
+["ops","In KRaft mode, where are ACLs stored?",["In the cluster metadata log, through the StandardAuthorizer","In ZooKeeper","In a file on each broker","In _schemas"],"In ZooKeeper mode, AclAuthorizer stored them in ZooKeeper."],
+["mon","How do brokers and Java clients expose metrics?",["Through JMX","Through SNMP","Only through REST","Only through logs"],"Prometheus usually scrapes them with the JMX exporter, and Grafana draws the dashboards."],
+["mon","Summed across the whole cluster, ActiveControllerCount should be...",["exactly 1","0","the number of brokers","3"],"0 means no controller. More than 1 means a split brain."],
+["mon","OfflinePartitionsCount > 0 means...",["some partitions have no leader, so they can't be read or written","replicas are only slow","consumers are lagging","disks are full"],"Act on it immediately. UnderReplicatedPartitions is the earlier warning sign."],
+["mon","Which client metric shows producer latency?",["request-latency-avg","records-lag-max","bytes-consumed-rate","commit-rate"],"Also watch record-error-rate and record-retry-rate."],
+["mon","What does a large and growing records-lag-max on a consumer mean?",["The consumer can't keep up with producers","The producer is slow","Replication is broken","Retention is too short"],"Add consumers (up to the partition count), or speed up processing."],
+["mon","What does RequestQueueSize growing on a broker tell you?",["Requests are waiting for I/O threads, so the broker is overloaded","Disk is empty","Consumers are idle","Compaction finished"],"Look at num.io.threads, disk speed and request rates."],
+["cli","How do you create topic test with 3 partitions and RF 2?",["kafka-topics --bootstrap-server b:9092 --create --topic test --partitions 3 --replication-factor 2","kafka-console-producer --create test","kafka-configs --create --topic test","kafka-topics --new test 3 2"],"kafka-topics --list lists topics, and --describe shows leaders and ISR."],
+["cli","How do you raise topic t to 6 partitions?",["kafka-topics --alter --topic t --partitions 6","kafka-configs --alter --add-config partitions=6","kafka-reassign-partitions --partitions 6","You can't"],"The count can only go up."],
+["cli","You run kafka-console-consumer without --group. What happens?",["It joins a new random group and reads only new messages unless you add --from-beginning","It reads everything from offset 0","It fails","It joins the group default"],"Two console consumers with the same --group split the partitions between them."],
+["cli","kafka-consumer-groups --reset-offsets --to-earliest --group g --topic t, without --execute, does what?",["A dry run: it only shows what would change","Resets the offsets","Deletes the group","Fails"],"Add --execute to apply it, and the group must be inactive."],
+["cli","How do you move partitions to other brokers?",["kafka-reassign-partitions with a JSON plan","kafka-topics --move","kafka-configs --reassign","Restart the brokers"],"Use --generate, then --execute, then --verify."],
+["cli","How do you change a broker config without a restart (when it's dynamic)?",["kafka-configs --entity-type brokers --entity-name 1 --alter --add-config ...","Edit server.properties","kafka-topics --alter","You can't"],"Use --entity-default to apply it to all brokers."],
+["cli","Which tool prints the contents of a segment file on disk?",["kafka-dump-log --files 00000000000000000000.log","kafka-console-consumer --segment","kafka-topics --dump","cat"],"Handy for checking batches, compression and offsets."],
+["rest","What is Confluent REST Proxy for?",["Producing and consuming over HTTP for apps that can't use a native Kafka client","Replacing the brokers","Storing schemas","Running Connect"],"It also has admin calls, such as listing topics."],
+["rest","How do you produce to topic t through REST Proxy?",["POST to /topics/t with the records in the body","GET /topics/t","PUT /produce/t","DELETE /topics/t"],"Set the Content-Type for the format you send (binary, JSON, Avro and so on)."],
+["rest","How does consuming work through REST Proxy?",["Create a consumer instance, subscribe, then GET records; the proxy keeps the consumer and its offsets","Each GET is stateless and starts at offset 0","Consuming isn't supported","It uses WebSockets only"],"Delete the instance when you're done, or it times out."],
+["rest","How do you send Avro data through REST Proxy?",["Include the schema or a value_schema_id with the records; the proxy uses Schema Registry","Send the raw Avro bytes only","Avro isn't supported","Configure a Connect converter"],"After the first request you can send just the schema ID."]
+];
+const Q=RAW.map(([t,q,o,e])=>({t,q,o,e,id:hash(q)}));
+const SHEETS={
+fund:["Order is guaranteed only <b>within a partition</b>. Same key = same partition.","Partitions can be <b>added, never removed</b>. Adding them changes where keys land.","RF ≤ number of brokers. Leaders handle reads and writes; followers copy.","ISR = replicas caught up within <code>replica.lag.time.max.ms</code>.","KRaft: controller quorum with a metadata log replaces ZooKeeper (gone in 4.0)."],
+prod:["<code>acks</code>: 0 = fire and forget, 1 = leader only, all = every ISR member.","Durable writes: <code>acks=all</code> + <code>min.insync.replicas=2</code> + RF 3.","Idempotence (default on since 3.0): no duplicates from retries. Needs acks=all, in-flight ≤ 5.","Throughput: raise <code>linger.ms</code> and <code>batch.size</code>, add <code>compression.type</code>.","Transactions: <code>transactional.id</code>, then init, begin, send, <code>sendOffsetsToTransaction</code>, commit."],
+cons:["One partition goes to at most one consumer per group. Extra consumers sit idle.","Commit after processing = at-least-once. Commit before = at-most-once.","Commit <b>last offset + 1</b>. <code>auto.offset.reset</code> only applies when no offset exists.","<code>max.poll.interval.ms</code> (5 min) is for slow processing; <code>session.timeout.ms</code> (45 s) is for dead processes.","Not thread-safe; <code>wakeup()</code> is the exception. <code>read_committed</code> hides aborted transactions."],
+stor:["<code>cleanup.policy</code>: delete (by time or size) or compact (latest per key).","Tombstone = key + null value; kept for <code>delete.retention.ms</code>.","<code>retention.ms</code> default 7 days; <code>retention.bytes</code> is per partition.","The active segment is never deleted or compacted.","Size limits: broker <code>message.max.bytes</code>, topic <code>max.message.bytes</code>, producer <code>max.request.size</code>."],
+str:["KStream = events. KTable = latest per key. GlobalKTable = full copy on every instance.","Stream-stream joins are windowed. Joins need co-partitioning, except with a GlobalKTable.","Changing the key (selectKey, map) before a stateful step creates a repartition topic.","Windows: tumbling (fixed, no overlap), hopping (overlap), sliding, session (inactivity gap).","Parallelism = number of input partitions. <code>exactly_once_v2</code>. Test with TopologyTestDriver."],
+con:["Source: external system → Kafka. Sink: Kafka → external system.","Distributed mode: config, offset and status topics, REST API on 8083.","<code>tasks.max</code> sets parallelism. Workers that share a group.id form a cluster.","Converters handle serialization; SMTs make light per-record changes.","Sink errors: <code>errors.tolerance=all</code> + dead letter queue topic."],
+sr:["Default compatibility: <b>BACKWARD</b>. New schema reads old data, so upgrade consumers first.","FORWARD: old schema reads new data, so upgrade producers first. FULL = both.","_TRANSITIVE variants check against every earlier version.","Wire format: magic byte 0 + 4-byte schema ID + payload.","Subjects: <code>&lt;topic&gt;-value</code> / <code>&lt;topic&gt;-key</code>. Stored in <code>_schemas</code>. Port 8081."],
+ksql:["STREAM = immutable events; TABLE = latest per key.","Push query: <code>EMIT CHANGES</code>, runs continuously. Pull query: current state, then ends.","<code>CREATE STREAM ... AS SELECT</code> = persistent query + new topic.","It runs on Kafka Streams underneath."],
+ops:["TLS = encryption. SASL (PLAIN, SCRAM, GSSAPI = Kerberos, OAUTHBEARER) or mTLS = authentication. ACLs = authorization.","<code>security.protocol</code>: PLAINTEXT (default), SSL, SASL_PLAINTEXT, SASL_SSL.","Keystore = your cert + private key. Truststore = CAs you trust. <code>ssl.client.auth=required</code> = mutual TLS.","Consumers need Read on the topic AND the group. Producers need Write on the topic.","KRaft stores ACLs in the metadata log (StandardAuthorizer). TLS turns off zero-copy."],
+mon:["Metrics come out through JMX. Prometheus JMX exporter + Grafana is the usual stack.","<code>ActiveControllerCount</code> summed over the cluster = exactly 1.","<code>UnderReplicatedPartitions</code> should be 0; <code>OfflinePartitionsCount</code> > 0 is an emergency.","Clients: <code>request-latency-avg</code> (producer), <code>records-lag-max</code> (consumer).","<code>RequestQueueSize</code> growing = broker overloaded. <code>client.id</code> helps tell clients apart."],
+cli:["<code>kafka-topics --create/--list/--describe/--alter</code> (partitions only go up).","<code>kafka-configs --alter --entity-type topics|brokers</code> for overrides.","<code>kafka-consumer-groups --describe</code> shows lag; <code>--reset-offsets</code> is a dry run without <code>--execute</code>.","<code>kafka-reassign-partitions</code>: --generate, --execute, --verify. <code>kafka-dump-log</code> reads segments.","KRaft: <code>kafka-storage random-uuid</code> + <code>format</code>, <code>kafka-metadata-quorum describe --status</code>."],
+rest:["REST Proxy = produce and consume over HTTP for apps without a Kafka client.","Produce: <code>POST /topics/&lt;topic&gt;</code> with a Content-Type for the format.","Consume: create a consumer instance, subscribe, GET records, delete the instance at the end.","Avro: send the schema or a <code>value_schema_id</code>; the proxy talks to Schema Registry."]
+};
+const KEY="ccdak-trainer-v1";
+let st={s:{},n:0,log:[],b:{}};
+const today=()=>{const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)};
+const GAP=[0,1,3,7,16,35];
+const migrate=()=>{st.b=st.b||{};const t=today();for(const id in st.s)if(!st.b[id])st.b[id]=st.s[id][2]?[1,t+1]:[0,t]};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.s)st=v}catch(e){}migrate()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const srs=(id,ok)=>{const t=today(),b=st.b[id]||[0,t];if(ok){b[0]=Math.min(b[0]+1,GAP.length-1);b[1]=t+GAP[b[0]]}else{b[0]=0;b[1]=t}st.b[id]=b};
+const due=()=>{const t=today();return Q.filter(q=>st.b[q.id]&&st.b[q.id][1]<=t)};
+const focus=on=>document.body.classList.toggle("focus",on);
+const clock=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
+let S=null,timer=null;
+function pick(n,topic,dueOnly){
+  const t=today(),pool=dueOnly?due():Q.filter(q=>!topic||q.t===topic);
+  return pool.map(q=>{const b=st.b[q.id];const w=!b?3:b[1]<=t?6+(t-b[1])*.5:-Math.min(4,b[1]-t);return[q,w+Math.random()*3]}).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
+}
+function begin(o){
+  S=Object.assign({i:0,ch:null,ord:shuffle([0,1,2,3]),ok:0,done:0,again:new Set(),wrongT:{},res:[],t0:Date.now(),unf:false,guess:false},o);
+  S.n0=S.qs.length;clearInterval(timer);timer=setInterval(tick,1000);window.scrollTo(0,0);renderQ();
+}
+function start(topic,dueOnly){
+  const qs=pick(10,topic,dueOnly);
+  if(!qs.length){S=null;renderEmpty();return}
+  begin({qs:shuffle(qs),dur:300,label:dueOnly?"Due today":topic?T[topic]+" drill":"Mixed sprint"});
+}
+function startExam(){begin({qs:shuffle(Q.slice()).slice(0,60),dur:5400,exam:true,label:"Mock exam"})}
+function tick(){
+  if(!S||S.over)return;const left=Math.max(0,S.dur-Math.floor((Date.now()-S.t0)/1000));
+  if(S.exam&&!left){finish();return}
+  const b=$("tb"),l=$("tl");if(b)b.style.width=(left/S.dur*100)+"%";
+  if(l)l.textContent=left?clock(left)+" left":"Time's up. Finish this one, then take a break";
+}
+function renderQ(){
+  focus(!S.unf);
+  const q=S.qs[S.i],a=S.ch!==null,right=S.ord.indexOf(0),ok=a&&S.ch===right&&!S.guess;
+  const opts=S.ord.map((oi,k)=>{let c="opt";if(a&&k===right)c+=" right";else if(a&&k===S.ch)c+=" wrong";
+    return`<button class="${c}" data-k="${k}"${a?" disabled":""}><kbd>${k+1}</kbd><span>${esc(q.o[oi])}</span></button>`}).join("");
+  const back=S.i<S.n0?"It comes back at the end.":"It stays in today's review.";
+  const msg=S.guess?"Marked as a guess. "+back:ok?"Correct.":"Not quite. "+back;
+  const links=`${S.unf?"":`<button class="link" id="bUnf">Show everything (Esc)</button>`}${S.exam?`<button class="link" id="bFin">Finish exam now</button>`:""}`;
+  $("card").innerHTML=`<div class="qmeta"><span>${esc(S.label)}${S.exam?"":" · "+esc(T[q.t])}</span><span>${S.i+1} of ${S.qs.length}${S.i>=S.n0?" · second try":""}</span></div>
+  <div class="tbar"><div id="tb"></div></div>
+  <p class="qtext">${esc(q.q)}</p><div class="opts">${opts}</div>
+  ${a?`<div class="fb${ok?"":" no"}"><b>${msg}</b><p>${esc(q.e)}</p></div>`:""}
+  <div class="row">${a?`<button class="btn go" id="bNext">${S.i+1<S.qs.length?"Next question":"See my score"}</button>${ok?`<button class="btn" id="bGuess">I guessed</button>`:""}<span class="hint">Enter for next</span>`:`<span class="hint" id="tl"></span>${S.exam?`<span class="hint">No feedback until the end.</span>`:""}`}${links}</div>`;
+  tick();
+  if(a)$("bNext").focus();
+}
+function record(q,ok){
+  const r=st.s[q.id]||[0,0,0];r[ok?0:1]++;r[2]=ok?1:0;st.s[q.id]=r;srs(q.id,ok);
+  st.n++;st.log.push([q.id,ok?1:0]);if(st.log.length>120)st.log=st.log.slice(-120);
+  save();renderSide();
+}
+function answer(k){
+  if(!S||S.over||S.ch!==null||S.i>=S.qs.length)return;
+  const q=S.qs[S.i],ok=S.ord[k]===0;S.done++;if(ok)S.ok++;
+  if(S.exam){S.res.push({q,ok});record(q,ok);S.i++;S.ord=shuffle([0,1,2,3]);if(S.i>=S.qs.length)finish();else renderQ();return}
+  S.ch=k;
+  if(!ok){S.wrongT[q.t]=(S.wrongT[q.t]||0)+1;if(!S.again.has(q.id)){S.again.add(q.id);S.qs.push(q)}}
+  record(q,ok);renderQ();
+}
+function guess(){
+  if(!S||S.ch===null||S.guess)return;
+  const q=S.qs[S.i],r=st.s[q.id];S.guess=true;S.ok--;S.wrongT[q.t]=(S.wrongT[q.t]||0)+1;
+  r[0]--;r[1]++;r[2]=0;st.log[st.log.length-1][1]=0;srs(q.id,false);
+  if(S.i<S.n0&&!S.again.has(q.id)){S.again.add(q.id);S.qs.push(q)}
+  save();renderSide();renderQ();
+}
+function next(){
+  if(!S||S.over||S.ch===null)return;
+  S.i++;S.ch=null;S.guess=false;S.ord=shuffle([0,1,2,3]);
+  if(S.i>=S.qs.length)finish();else renderQ();
+}
+function weakest(){
+  let best=null,bp=2;for(const t in T){const m=mastery(t);if(m.seen&&m.p<bp){bp=m.p;best=t}}
+  if(!best)for(const t in T)if(!mastery(t).seen)return t;return best;
+}
+function finish(){
+  clearInterval(timer);focus(false);S.over=true;
+  const mins=Math.max(1,Math.round((Date.now()-S.t0)/60000));
+  if(S.exam)return renderExam(mins);
+  const pct=Math.round(S.ok/S.done*100),w=weakest();
+  const wt=Object.entries(S.wrongT).sort((a,b)=>b[1]-a[1]).map(([t,c])=>esc(T[t])+" ("+c+")").join(", ");
+  $("card").innerHTML=`<div class="qmeta"><span>${esc(S.label)} done in about ${mins} min</span></div>
+  <div class="big">${S.ok}/${S.done}</div>
+  <p class="qtext">${pct>=80?"Strong sprint. Keep this up across every topic and you're in good shape.":pct>=60?"Close. One more sprint on your weak spot will pay off.":"Good, this shows you where the gaps are. The cheat sheet below helps before the next round."}</p>
+  ${wt?`<p>Missed this round: ${wt}.</p>`:"<p>No misses this round.</p>"}
+  <div class="row"><button class="btn go" id="bAgain">Another sprint</button>${w?`<button class="btn" id="bWeak">Drill ${esc(T[w])}</button>`:""}<span class="hint">Or take a 5-minute break. Your progress is saved.</span></div>`;
+  S.end=w;$("bAgain").focus();
+}
+function renderExam(mins){
+  const n=S.qs.length,pct=Math.round(S.ok/n*100),skipped=n-S.res.length,by={};
+  for(const q of S.qs){by[q.t]=by[q.t]||[0,0];by[q.t][1]++}
+  for(const x of S.res)if(x.ok)by[x.q.t][0]++;
+  const rows=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
+  const miss=S.res.filter(x=>!x.ok);
+  S.end=rows.length?rows[0][0]:null;
+  $("card").innerHTML=`<div class="qmeta"><span>Mock exam finished in ${mins} min</span><span>${n} questions</span></div>
+  <div class="big">${pct}%</div>
+  <p class="qtext">${S.ok} of ${n} correct${skipped?`, ${skipped} not answered`:""}. ${pct>=75?"That's a comfortable margin. Confluent doesn't publish the pass mark, so aim to stay above 75% here.":"Confluent doesn't publish the pass mark. Aim for 75% or more here before you book."}</p>
+  <h3 class="xh">By topic, weakest first</h3>
+  <div class="xrows">${rows.map(([t,[r,c]])=>`<div class="xrow"><span>${esc(T[t])}</span><em>${r}/${c}</em><div class="meter"><div style="width:${Math.round(r/c*100)}%"></div></div></div>`).join("")}</div>
+  ${miss.length?`<details class="xmiss"><summary>Review the ${miss.length} you missed</summary>${miss.map(x=>`<div class="xm"><p class="xq">${esc(x.q.q)}</p><p><b>Answer:</b> ${esc(x.q.o[0])}</p><p class="hint">${esc(x.q.e)}</p></div>`).join("")}</details>`:""}
+  <div class="row">${S.end?`<button class="btn go" id="bWeak">Drill ${esc(T[S.end])}</button>`:""}<button class="btn" id="bAgain">Mixed sprint</button></div>`;
+}
+function renderEmpty(){
+  focus(false);
+  $("card").innerHTML=`<p class="qtext">Nothing is due today. Nice work.</p><p>Questions you get right come back after 1, 3, 7, 16 and 35 days. Misses and guesses come back the same day.</p><div class="row"><button class="btn go" id="bAgain">Start a mixed sprint</button></div>`;
+}
+function mastery(t){
+  let r=0,w=0,seen=0;const qs=Q.filter(q=>q.t===t);
+  for(const q of qs){const x=st.s[q.id];if(x){seen++;r+=x[0];w+=x[1]}}
+  return{seen,total:qs.length,p:r+w?r/(r+w):0};
+}
+function renderSide(){
+  $("mastery").innerHTML=Object.keys(T).map(t=>{const m=mastery(t);
+    return`<button class="mrow" data-t="${t}"><span>${esc(T[t])}</span><em>${m.seen?Math.round(m.p*100)+"% · ":""}${m.seen}/${m.total} seen</em><div class="meter"><div style="width:${m.seen?Math.round(m.p*100*m.seen/m.total):0}%"></div></div></button>`}).join("");
+  const all=Object.values(st.s);let r=0,w=0;for(const x of all){r+=x[0];w+=x[1]}
+  $("sN").textContent=st.n;$("sA").textContent=r+w?Math.round(r/(r+w)*100)+"%":"–";
+  const d=due().length;$("sM").textContent=d;$("bMiss").textContent=d?`Review due today (${d})`:"Review due today";
+  const L=st.log.slice(-60),base=st.n-L.length;
+  let h=L.map(([id,ok],i)=>`<div class="rec ${ok?"ok":"bad"}" title="Offset ${base+i}: ${ok?"correct":"missed"}"><span>${base+i}</span><i>${ok?"✓":"✗"}</i></div>`).join("");
+  if(!L.length)h=[0,1,2,3,4,5].map(i=>`<div class="rec empty"><span>${i}</span><i></i></div>`).join("");
+  $("strip").innerHTML=h+`<div class="commit"><span>committed offset</span><b>${st.n}</b></div>`;
+  $("strip").scrollLeft=$("strip").scrollWidth;
+  $("logNote").textContent=st.n?`${L.filter(x=>x[1]).length} of the last ${L.length} correct`:"Empty partition. Answer a question to write offset 0";
+}
+const unfocus=()=>{if(S&&!S.over){S.unf=true;focus(false);renderQ()}};
+$("sheets").innerHTML=Object.keys(T).map(t=>`<div class="sheet"><h3>${esc(T[t])}</h3><ul>${SHEETS[t].map(f=>`<li>${f}</li>`).join("")}</ul></div>`).join("");
+$("card").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");if(o)return answer(+o.dataset.k);
+  if(e.target.closest("#bNext"))return next();
+  if(e.target.closest("#bGuess"))return guess();
+  if(e.target.closest("#bUnf"))return unfocus();
+  if(e.target.closest("#bFin"))return finish();
+  if(e.target.closest("#bAgain"))return start();
+  if(e.target.closest("#bWeak"))return start(S&&S.end);
+});
+$("mastery").addEventListener("click",e=>{const b=e.target.closest(".mrow");if(b)start(b.dataset.t)});
+$("bSprint").addEventListener("click",()=>start());
+$("bMiss").addEventListener("click",()=>start(null,true));
+$("bExam").addEventListener("click",startExam);
+let armed=false;
+$("bReset").addEventListener("click",()=>{
+  if(!armed){armed=true;$("bReset").textContent="Click again to erase all progress";setTimeout(()=>{armed=false;$("bReset").textContent="Reset all progress"},4000);return}
+  armed=false;st={s:{},n:0,log:[],b:{}};save();$("bReset").textContent="Reset all progress";renderSide();start();
+});
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="Escape")return unfocus();
+  const n="1234".indexOf(e.key);if(n>=0&&S&&!S.over&&S.ch===null&&S.i<S.qs.length){e.preventDefault();return answer(n)}
+  if(e.key==="Enter"&&S&&!S.over&&S.ch!==null&&document.activeElement.id!=="bNext"){e.preventDefault();next()}
+});
+const boot=d=>{load();if(!st.n&&d&&d.st&&d.st.s){st=d.st;migrate()}renderSide();start()};
+if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
