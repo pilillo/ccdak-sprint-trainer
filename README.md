@@ -6,6 +6,7 @@ A free, single-page study tool for the **Confluent Certified Developer for Apach
 
 ## How it works
 
+- **Opens on a start card.** Nothing is timed until you choose to start.
 - **10-question sprints**, about 5 minutes each, in **focus mode**: only the question is on screen. Press `Esc` to see the whole page.
 - **Instant feedback.** Every answer comes with a short explanation.
 - **Spaced repetition.** Questions you get right come back after 1, 3, 7, 16 and 35 days. Misses come back at the end of the sprint and stay in "due today". If you got one right by luck, press **I guessed**.
