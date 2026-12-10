@@ -11,7 +11,7 @@ A free, single-page study tool for the **Confluent Certified Developer for Apach
 - **Spaced repetition.** Questions you get right come back after 1, 3, 7, 16 and 35 days. Misses come back at the end of the sprint and stay in "due today". If you got one right by luck, press **I guessed**.
 - **Mock exam.** 60 questions in 90 minutes, weighted by exam domain, with no feedback until the end. Then you get a score per domain and per topic, and a review of every question you missed.
 - **Keyboard friendly.** Press `1`–`4` to answer and `Enter` for the next question.
-- **Mastery per topic.** Click a topic to drill only that topic, or review just your mistakes.
+- **Mastery per topic.** Click a topic to drill only that topic, or press **Review due today** for the questions scheduled for today.
 - **Cheat sheets.** One short card per topic, for days when a quiz is too much.
 - Progress is saved in your browser only (localStorage). No accounts and no tracking.
 
