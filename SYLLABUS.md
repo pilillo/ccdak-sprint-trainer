@@ -4,6 +4,8 @@ This list covers what you need for the **Confluent Certified Developer for Apach
 
 Each heading matches a topic in the trainer. Tick items off as you go.
 
+The exam itself is organised in six domains. These are the weights reported for the current outline (check the official exam guide, as they can change): Application development 28%, Kafka fundamentals 23%, Kafka Connect 15%, Observability 13%, Kafka Streams 12%, Application testing 8%. The trainer's mock exam draws its 60 questions in these proportions.
+
 > Exam formats change. Check the official exam page before you book: https://www.confluent.io/certification/
 
 ---
@@ -97,10 +99,21 @@ Each heading matches a topic in the trainer. Tick items off as you go.
 - [ ] `sasl.mechanism`, `sasl.jaas.config`
 - [ ] ACL operations and resources; `kafka-acls`; ACL storage in KRaft
 
-## 10. Monitoring
+## 10. Monitoring and observability
 - [ ] JMX; Prometheus + Grafana
 - [ ] Broker: UnderReplicatedPartitions, OfflinePartitionsCount, ActiveControllerCount, RequestQueueSize
-- [ ] Clients: request latency, error and retry rates, `records-lag-max`
+- [ ] Clients: request latency, error and retry rates, `records-lag-max`, `bufferpool-wait-ratio`, `batch-size-avg`
+- [ ] Consumer health: `time-between-poll-avg/max`, rebalance metrics; `-` offsets in `kafka-consumer-groups`
+- [ ] Broker request timing: RequestQueueTimeMs, LocalTimeMs, RemoteTimeMs; BytesIn/OutPerSec
+- [ ] Kafka Streams metrics and `state()`; interceptors; correlation IDs in headers
+- [ ] Connect status and restarts through the REST API
+
+## 10b. Application testing
+- [ ] `MockProducer` (history, `completeNext`, `errorNext`) and `MockConsumer` (`addRecord`, `updateBeginningOffsets`, `setPollException`, `committed`)
+- [ ] `TopologyTestDriver`: TestInputTopic, TestOutputTopic, state store access, `advanceWallClockTime`, `close()`
+- [ ] `schema.registry.url=mock://...` for tests
+- [ ] Integration tests with Testcontainers; what unit tests can't catch
+- [ ] Testing SMTs and serdes; `kafka-producer-perf-test` / `kafka-consumer-perf-test`
 
 ## 11. CLI and administration
 - [ ] `kafka-topics`, `kafka-configs`, `kafka-console-producer` / `kafka-console-consumer`

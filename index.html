@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CCDAK sprint trainer</title>
-<meta name="claude:search" content="A study trainer for the Confluent Certified Developer for Apache Kafka exam. You answer one multiple-choice question at a time in short ten-question sprints with a distraction-free focus mode, get an instant explanation, and missed questions come back on a spaced-repetition schedule. A 60-question timed mock exam gives a score per topic. Progress is drawn as a Kafka partition log of numbered records, with mastery bars per topic and one-screen cheat sheets. Like flashcards or a quiz app for Kafka, Streams, Connect and Schema Registry.">
+<meta name="claude:search" content="A study trainer for the Confluent Certified Developer for Apache Kafka exam. You answer one multiple-choice question at a time in short ten-question sprints with a distraction-free focus mode, get an instant explanation, and missed questions come back on a spaced-repetition schedule. A 60-question timed mock exam is weighted by exam domain and gives a score per domain and topic. Progress is drawn as a Kafka partition log of numbered records, with mastery bars per topic and one-screen cheat sheets. Like flashcards or a quiz app for Kafka, Streams, Connect and Schema Registry.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -99,13 +99,16 @@ footer a{color:inherit}
 .xm{padding:10px 0;border-bottom:1px solid var(--line)}
 .xm p{margin:2px 0}
 .xq{font-weight:600}
+.how{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.how h3{font-size:16px;margin:0 0 6px}
+.how p{margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.tbar div{transition:none}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap top">
   <div><h1>CCDAK sprint trainer</h1>
-  <p>Ten questions, about five minutes, drawn from a bank of over 150. You get an explanation straight away, and any question you miss comes back at the end of the sprint. Keys: 1–4 to answer, Enter for the next one, Esc to show the whole page.</p></div>
+  <p>Ten questions, about five minutes, drawn from a bank of about 200. You get an explanation straight away, and any question you miss comes back at the end of the sprint. Keys: 1–4 to answer, Enter for the next one, Esc to show the whole page.</p></div>
   <div class="stats"><div class="stat"><b id="sN">0</b><span>answered</span></div><div class="stat"><b id="sA">–</b><span>accuracy</span></div><div class="stat"><b id="sM">0</b><span>due today</span></div></div>
 </div></header>
 <section class="logband band"><div class="wrap">
@@ -123,7 +126,14 @@ footer a{color:inherit}
       <button class="btn" id="bExam">Mock exam: 60 questions, 90 min</button>
       <button class="link" id="bReset">Reset all progress</button>
     </div>
-    <p class="hint">Tap a topic to drill only that topic. Right answers come back after 1, 3, 7, 16 and 35 days; misses and guesses come back the same day. Progress is saved in this browser only.</p>
+    <div class="how">
+      <h3>How questions are picked</h3>
+      <p><b>Sprints</b> take 10 questions. Questions due for review come first, then ones you haven't seen, with a little randomness. Each question says why it was picked.</p>
+      <p><b>Spacing.</b> A right answer comes back after 1, 3, 7, 16, then 35 days. A miss or a guess comes back the same day, and misses repeat at the end of the sprint.</p>
+      <p><b>Topic drills</b> use the same rules, limited to one topic.</p>
+      <p><b>Mock exam</b> picks a fixed share of questions from each exam domain, at random. It ignores your history.</p>
+      <p class="hint">Progress is saved in this browser only.</p>
+    </div>
   </aside>
 </div></main>
 <section class="band sheets"><div class="wrap">
@@ -134,7 +144,14 @@ footer a{color:inherit}
 <footer class="band"><div class="wrap">All questions and explanations are original and written to match the standard exam topics. They are not copied from the real exam. Facts follow the Apache Kafka and Confluent documentation. Check the current exam format at <a href="https://www.confluent.io/certification/">confluent.io/certification</a>.<br>Not affiliated with, endorsed by, or sponsored by Confluent, Inc. or the Apache Software Foundation. Confluent and CCDAK are trademarks of Confluent, Inc.; Apache Kafka is a trademark of the Apache Software Foundation. MIT licensed.</div></footer>
 <script>
 {
-const T={fund:"Fundamentals",prod:"Producers",cons:"Consumers",stor:"Topics & storage",str:"Kafka Streams",con:"Kafka Connect",sr:"Schema Registry",ksql:"ksqlDB",ops:"Security",mon:"Monitoring",cli:"CLI & admin",rest:"REST Proxy"};
+const T={fund:"Fundamentals",prod:"Producers",cons:"Consumers",stor:"Topics & storage",str:"Kafka Streams",con:"Kafka Connect",sr:"Schema Registry",ksql:"ksqlDB",ops:"Security",mon:"Monitoring",cli:"CLI & admin",rest:"REST Proxy",test:"Testing"};
+/* exam domains: [name, reported weight %]; each topic counts toward one domain */
+const D={dev:["Application development",28],fund:["Kafka fundamentals",23],con:["Kafka Connect",15],obs:["Observability",13],str:["Kafka Streams",12],test:["Application testing",8]};
+const TD={fund:"fund",stor:"fund",prod:"dev",cons:"dev",sr:"dev",ops:"dev",cli:"dev",rest:"dev",con:"con",mon:"obs",str:"str",ksql:"str",test:"test"};
+const EXAM_N=60;
+const QUOTA=(()=>{const tot=Object.values(D).reduce((a,d)=>a+d[1],0),q={};let left=EXAM_N;const rem=[];
+  for(const k in D){const x=EXAM_N*D[k][1]/tot;q[k]=Math.floor(x);left-=q[k];rem.push([k,x-q[k]])}
+  rem.sort((a,b)=>b[1]-a[1]);for(let i=0;i<left;i++)q[rem[i][0]]++;return q})();
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* first option is the correct one; options are shuffled when shown */
@@ -196,7 +213,7 @@ const RAW=[
 ["str","How do you turn on exactly-once in Kafka Streams?",["processing.guarantee=exactly_once_v2","enable.idempotence on the consumer","acks=all only","isolation.level=read_uncommitted"],"It uses transactions under the hood and needs brokers on 2.5 or later."],
 ["str","Fixed-size windows that don't overlap are called...",["tumbling","hopping","session","sliding"],"Hopping windows have a fixed size and overlap (advance < size). Session windows are separated by gaps of inactivity."],
 ["str","Session windows are defined by...",["an inactivity gap","a fixed size","a fixed advance","wall-clock time"],"Each key gets its own sessions. Two sessions merge when a record arrives within the gap."],
-["str","How do you unit-test a topology without a running broker?",["With TopologyTestDriver","Only with EmbeddedKafkaCluster","With MockProducer","With kafka-console-producer"],"Feed records through a TestInputTopic and read results from a TestOutputTopic."],
+["test","How do you unit-test a topology without a running broker?",["With TopologyTestDriver","Only with EmbeddedKafkaCluster","With MockProducer","With kafka-console-producer"],"Feed records through a TestInputTopic and read results from a TestOutputTopic."],
 ["str","What does num.standby.replicas do?",["Keeps warm copies of state stores on other instances for faster failover","Replicates the input topics","Sets the RF of output topics","Sets the number of stream threads"],"Without standbys, a new instance has to replay the whole changelog."],
 ["str","Which operation is stateless?",["filter","count","aggregate","reduce"],"count, aggregate, reduce, joins and windowing all need state stores."],
 ["str","What does the grace period on a window control?",["How long late (out-of-order) records are still accepted into a closed window","How often results are emitted","The window size","How long state is kept on disk after shutdown"],"Records that arrive after window end + grace are dropped."],
@@ -221,8 +238,8 @@ const RAW=[
 ["ksql","In ksqlDB, a TABLE differs from a STREAM because...",["a TABLE holds the latest value per key; a STREAM is immutable events","they are the same","a STREAM is mutable","a TABLE has no key"],"These match KTable and KStream in Kafka Streams."],
 ["ops","Which setting encrypts data between clients and brokers?",["TLS (security.protocol=SSL or SASL_SSL)","ACLs","SASL/PLAIN on its own","min.insync.replicas"],"SASL handles authentication, ACLs handle authorization, and TLS handles encryption."],
 ["ops","What controls which principal is allowed to write to topic X?",["ACLs","TLS","SASL","Quotas"],"For example: kafka-acls --add --allow-principal User:app --operation Write --topic X"],
-["ops","Which broker metric tells you most about replication health?",["UnderReplicatedPartitions","BytesInPerSec","RequestsPerSec","NetworkProcessorAvgIdlePercent"],"It should be 0. Anything above 0 means replicas are falling behind or brokers are down."],
-["ops","Which command shows the lag of a consumer group?",["kafka-consumer-groups --describe --group g","kafka-topics --describe","kafka-console-consumer --lag","kafka-configs --describe"],"It lists current offset, log end offset and lag for each partition."],
+["mon","Which broker metric tells you most about replication health?",["UnderReplicatedPartitions","BytesInPerSec","RequestsPerSec","NetworkProcessorAvgIdlePercent"],"It should be 0. Anything above 0 means replicas are falling behind or brokers are down."],
+["mon","Which command shows the lag of a consumer group?",["kafka-consumer-groups --describe --group g","kafka-topics --describe","kafka-console-consumer --lag","kafka-configs --describe"],"It lists current offset, log end offset and lag for each partition."],
 ["fund","A KRaft node has process.roles=broker,controller. This is called...",["combined mode: fine for development, but production should run separate controller nodes","dedicated mode, the production recommendation","ZooKeeper migration mode","an invalid setting"],"In production, a separate controller quorum keeps metadata work isolated from data traffic."],
 ["fund","Why do KRaft controller quorums have an odd size, like 3 or 5?",["A majority must be alive: 3 survive 1 failure, 5 survive 2","Raft only works with prime numbers","Each controller owns a third of the partitions","It's only a licensing rule"],"A quorum of 4 still tolerates only 1 failure, so the extra node adds cost but no safety."],
 ["fund","A majority of KRaft controllers is down. What is the main effect?",["No metadata change can be committed: no leader elections, no topic or config changes","All data on brokers is deleted","Brokers elect a new controller among themselves","The cluster switches back to ZooKeeper"],"Raft needs a majority to commit anything to the metadata log."],
@@ -299,7 +316,41 @@ const RAW=[
 ["rest","What is Confluent REST Proxy for?",["Producing and consuming over HTTP for apps that can't use a native Kafka client","Replacing the brokers","Storing schemas","Running Connect"],"It also has admin calls, such as listing topics."],
 ["rest","How do you produce to topic t through REST Proxy?",["POST to /topics/t with the records in the body","GET /topics/t","PUT /produce/t","DELETE /topics/t"],"Set the Content-Type for the format you send (binary, JSON, Avro and so on)."],
 ["rest","How does consuming work through REST Proxy?",["Create a consumer instance, subscribe, then GET records; the proxy keeps the consumer and its offsets","Each GET is stateless and starts at offset 0","Consuming isn't supported","It uses WebSockets only"],"Delete the instance when you're done, or it times out."],
-["rest","How do you send Avro data through REST Proxy?",["Include the schema or a value_schema_id with the records; the proxy uses Schema Registry","Send the raw Avro bytes only","Avro isn't supported","Configure a Connect converter"],"After the first request you can send just the schema ID."]
+["rest","How do you send Avro data through REST Proxy?",["Include the schema or a value_schema_id with the records; the proxy uses Schema Registry","Send the raw Avro bytes only","Avro isn't supported","Configure a Connect converter"],"After the first request you can send just the schema ID."],
+["test","How do you unit-test code that calls a KafkaProducer, without a broker?",["Inject a MockProducer, then check what was sent with history()","Use TopologyTestDriver","Start kafka-console-producer","It can't be tested without a broker"],"Write your code against the Producer interface so a test can pass in MockProducer instead of KafkaProducer."],
+["test","How do you make a MockProducer simulate a failed send?",["Create it with autoComplete=false, then call errorNext(exception)","Set acks=0","Stop the broker","Throw from the serializer only"],"With autoComplete=false, sends stay pending until you call completeNext() (success) or errorNext() (failure). That lets you test your callback and retry logic."],
+["test","What must a test do before MockConsumer.poll() returns records?",["Assign partitions, set beginning offsets with updateBeginningOffsets(), then addRecord()","Nothing, it generates random records","Start a broker","Call commitSync() first"],"With subscribe(), you also have to trigger a rebalance with rebalance(partitions)."],
+["test","How do you make MockConsumer throw on the next poll()?",["setPollException(new KafkaException(...))","Close it first","Set max.poll.records=0","You can't"],"Use it to check that your error handling and shutdown code work."],
+["test","How do you check which offsets your code committed on a MockConsumer?",["Call committed() for the partitions","Read __consumer_offsets","Look at the broker logs","MockConsumer doesn't record commits"],"That way you can assert that you commit last processed + 1, and only after processing."],
+["test","In TopologyTestDriver, how do you fire wall-clock punctuations?",["driver.advanceWallClockTime(duration)","Thread.sleep()","Restart the driver","They never fire in tests"],"Stream-time punctuations and window closing are driven by the timestamps of the records you pipe in."],
+["test","How do you check a state store's contents in a TopologyTestDriver test?",["driver.getKeyValueStore(\"store-name\") (or getWindowStore and so on)","Read the RocksDB files","Use interactive queries over HTTP","You can't"],"You check the store directly, without going through an output topic."],
+["test","Which TestOutputTopic method gives you the latest value for each key?",["readKeyValuesToMap()","readValue() once","isEmpty()","getQueueSize()"],"readValue() and readKeyValue() return one record at a time. readValuesToList() returns all values in order."],
+["test","Why call driver.close() after each TopologyTestDriver test?",["To release state stores and clean the state directory, or later tests can fail","To commit offsets","To flush producer batches to a broker","It's optional and does nothing"],"Put it in an @AfterEach or a try-with-resources block."],
+["test","Your tests use Confluent Avro serializers but no Schema Registry. What do you set schema.registry.url to?",["mock://some-scope, which gives an in-memory registry","localhost:8081","An empty string","null"],"Tests that share the same scope name share the same in-memory registry."],
+["test","Which tool runs a real Kafka broker in Docker for integration tests?",["Testcontainers (Kafka module)","MockProducer","TopologyTestDriver","kafka-dump-log"],"Slower than unit tests, but it tests real networking, serialization and configuration."],
+["test","What can TopologyTestDriver NOT tell you?",["How the app behaves with real brokers, rebalances and network failures","Whether output records are correct","What is in the state stores","Whether punctuations fire"],"It runs the topology in one thread with no broker, so you also need integration tests."],
+["test","How do you unit-test a custom Single Message Transform?",["Call apply() on a hand-built SourceRecord or SinkRecord and check the result","Only by deploying it to a Connect cluster","With TopologyTestDriver","With kafka-console-consumer"],"Call configure() first with the same properties the connector would pass."],
+["test","What is a good unit test for a custom Serde?",["A round trip: serialize, deserialize and compare with the original, including null and edge cases","Producing to production","Checking only that it compiles","Measuring throughput"],"Null handling matters: tombstones have null values."],
+["test","Which tool that ships with Kafka load-tests a producer?",["kafka-producer-perf-test","kafka-console-producer","kafka-configs","kafka-dump-log"],"Its counterpart for consumers is kafka-consumer-perf-test. Try different batch.size, linger.ms and acks settings."],
+["mon","In kafka-consumer-groups --describe, CURRENT-OFFSET shows \"-\". What does that mean?",["The group has no committed offset for that partition yet","The partition is offline","The lag is zero","The consumer crashed"],"Until there is a commit, lag can't be worked out from committed offsets."],
+["mon","Which producer metric counts sends that finally failed?",["record-error-rate","record-retry-rate","batch-size-avg","request-latency-avg"],"record-retry-rate rising alone is a warning. record-error-rate means data was not delivered."],
+["mon","Which producer metric shows send() waiting for buffer space?",["bufferpool-wait-ratio","records-lag-max","commit-rate","fetch-rate"],"If it's high, the producer is faster than the brokers. Add buffer.memory or fix the bottleneck downstream."],
+["mon","batch-size-avg is far below batch.size. What usually helps?",["Raise linger.ms so batches have time to fill","Lower batch.size","Set acks=0","Turn off compression"],"Small batches mean many small requests, so throughput is low."],
+["mon","Which consumer metrics reveal frequent rebalances?",["rebalance-rate-per-hour and last-rebalance-seconds-ago","bytes-consumed-rate","records-per-request-avg","request-latency-avg"],"Frequent rebalances often mean slow processing (max.poll.interval.ms) or unstable instances."],
+["mon","Which consumer metric shows how long your code takes between poll() calls?",["time-between-poll-avg (and -max)","fetch-latency-avg","commit-latency-avg","heartbeat-rate"],"If -max gets near max.poll.interval.ms, the consumer is about to be kicked out of the group."],
+["mon","How does Kafka Streams expose its metrics?",["Through the same metrics/JMX system, at thread, task, processor and state store level, controlled by metrics.recording.level","Only through logs","Through a separate REST server","It doesn't have metrics"],"metrics.recording.level=DEBUG adds detailed metrics, at a small cost in speed."],
+["mon","What is a good readiness check for a Kafka Streams app?",["KafkaStreams.state() is RUNNING (or use a StateListener)","The JVM is up","The input topic exists","CPU is below 50%"],"During a rebalance or state restore, the state is REBALANCING."],
+["mon","How can you follow one event through producer, topic and consumer?",["Put a correlation ID in a record header and log it at each step, or use tracing that passes context through headers","Use the record's offset in every system","Read __consumer_offsets","Turn on DEBUG logging on all brokers"],"Headers travel with the record and don't change the key or value."],
+["mon","How can you add monitoring to clients without changing their business logic?",["ProducerInterceptor / ConsumerInterceptor set with interceptor.classes","Edit the broker code","Use an SMT","Change the serializer"],"Interceptors see every record sent and consumed, and every acknowledgement."],
+["mon","acks=all produce requests are slow. Which part of the broker's TotalTimeMs usually grows when followers lag?",["RemoteTimeMs","LocalTimeMs","RequestQueueTimeMs","ResponseSendTimeMs"],"RemoteTimeMs is time spent waiting for follower replicas. A high RequestQueueTimeMs means request threads are busy instead."],
+["mon","Which broker metrics show traffic in and out, per topic?",["BytesInPerSec and BytesOutPerSec (BrokerTopicMetrics)","UnderReplicatedPartitions","ActiveControllerCount","LeaderCount"],"Also MessagesInPerSec. All three exist per topic and for the whole broker."],
+["con","How do you see whether a connector's tasks have failed, and why?",["GET /connectors/{name}/status, which shows each task's state and error trace","Read the _schemas topic","kafka-topics --describe","Restart the worker"],"A failed task stays FAILED until you restart it."],
+["con","How do you restart a single failed task?",["POST /connectors/{name}/tasks/{id}/restart","DELETE /connectors/{name}","Restart all workers","Change tasks.max"],"POST /connectors/{name}/restart?includeTasks=true restarts the connector and its tasks."],
+["con","How do you change the config of a running connector?",["PUT /connectors/{name}/config with the full new config","POST /connectors again with the same name","Edit connect-configs by hand","You must delete it first"],"PUT creates the connector if it doesn't exist, so the call is safe to repeat."],
+["con","How do you stop a connector temporarily without deleting it?",["PUT /connectors/{name}/pause, then /resume","DELETE it and recreate it","Set tasks.max=0","Kill the worker"],"Its config and offsets are kept."],
+["con","What does value.converter.schemas.enable=true do with JsonConverter?",["Wraps each message with a schema and payload envelope","Registers the schema in Schema Registry","Turns on Avro","Validates JSON syntax only"],"Sink connectors that need types (JDBC, for example) need it, or a format backed by a schema."],
+["con","Several SMTs are listed in transforms=a,b,c. In which order do they run?",["In the listed order: a, then b, then c","In alphabetical order","In parallel","In a random order"],"Each transform gets the output of the previous one."],
+["con","How do you check a connector config before creating it?",["PUT /connector-plugins/{class}/config/validate","GET /connectors/validate","kafka-configs --validate","You can't"],"It returns errors field by field, without creating anything."]
 ];
 const Q=RAW.map(([t,q,o,e])=>({t,q,o,e,id:hash(q)}));
 const SHEETS={
@@ -314,6 +365,7 @@ ksql:["STREAM = immutable events; TABLE = latest per key.","Push query: <code>EM
 ops:["TLS = encryption. SASL (PLAIN, SCRAM, GSSAPI = Kerberos, OAUTHBEARER) or mTLS = authentication. ACLs = authorization.","<code>security.protocol</code>: PLAINTEXT (default), SSL, SASL_PLAINTEXT, SASL_SSL.","Keystore = your cert + private key. Truststore = CAs you trust. <code>ssl.client.auth=required</code> = mutual TLS.","Consumers need Read on the topic AND the group. Producers need Write on the topic.","KRaft stores ACLs in the metadata log (StandardAuthorizer). TLS turns off zero-copy."],
 mon:["Metrics come out through JMX. Prometheus JMX exporter + Grafana is the usual stack.","<code>ActiveControllerCount</code> summed over the cluster = exactly 1.","<code>UnderReplicatedPartitions</code> should be 0; <code>OfflinePartitionsCount</code> > 0 is an emergency.","Clients: <code>request-latency-avg</code> (producer), <code>records-lag-max</code> (consumer).","<code>RequestQueueSize</code> growing = broker overloaded. <code>client.id</code> helps tell clients apart."],
 cli:["<code>kafka-topics --create/--list/--describe/--alter</code> (partitions only go up).","<code>kafka-configs --alter --entity-type topics|brokers</code> for overrides.","<code>kafka-consumer-groups --describe</code> shows lag; <code>--reset-offsets</code> is a dry run without <code>--execute</code>.","<code>kafka-reassign-partitions</code>: --generate, --execute, --verify. <code>kafka-dump-log</code> reads segments.","KRaft: <code>kafka-storage random-uuid</code> + <code>format</code>, <code>kafka-metadata-quorum describe --status</code>."],
+test:["Unit-test clients with <code>MockProducer</code> (history, errorNext) and <code>MockConsumer</code> (addRecord, setPollException).","Unit-test Streams with <code>TopologyTestDriver</code>: TestInputTopic, TestOutputTopic, getKeyValueStore, advanceWallClockTime.","<code>schema.registry.url=mock://scope</code> gives an in-memory registry for tests.","Integration tests: Testcontainers with a real broker. Load tests: <code>kafka-producer-perf-test</code> / <code>kafka-consumer-perf-test</code>.","Test SMTs by calling <code>apply()</code>; test serdes with a round trip, including null."],
 rest:["REST Proxy = produce and consume over HTTP for apps without a Kafka client.","Produce: <code>POST /topics/&lt;topic&gt;</code> with a Content-Type for the format.","Consume: create a consumer instance, subscribe, GET records, delete the instance at the end.","Avro: send the schema or a <code>value_schema_id</code>; the proxy talks to Schema Registry."]
 };
 const KEY="ccdak-trainer-v1";
@@ -334,6 +386,8 @@ function pick(n,topic,dueOnly){
   const t=today(),pool=dueOnly?due():Q.filter(q=>!topic||q.t===topic);
   return pool.map(q=>{const b=st.b[q.id];const w=!b?3:b[1]<=t?6+(t-b[1])*.5:-Math.min(4,b[1]-t);return[q,w+Math.random()*3]}).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
 }
+function why(q){const b=st.b[q.id],t=today();return !b?"New":b[1]<=t?"Due for review":"Practice again"
+}
 function begin(o){
   S=Object.assign({i:0,ch:null,ord:shuffle([0,1,2,3]),ok:0,done:0,again:new Set(),wrongT:{},res:[],t0:Date.now(),unf:false,guess:false},o);
   S.n0=S.qs.length;clearInterval(timer);timer=setInterval(tick,1000);window.scrollTo(0,0);renderQ();
@@ -343,7 +397,20 @@ function start(topic,dueOnly,soft){
   if(!qs.length){S=null;renderEmpty();return}
   begin({qs:shuffle(qs),dur:300,label:dueOnly?"Due today":topic?T[topic]+" drill":"Mixed sprint",soft:!!soft});
 }
-function startExam(){begin({qs:shuffle(Q.slice()).slice(0,60),dur:5400,exam:true,label:"Mock exam"})}
+function examIntro(){
+  clearInterval(timer);S=null;focus(false);window.scrollTo(0,0);
+  $("card").innerHTML=`<div class="qmeta"><span>Mock exam</span><span>${EXAM_N} questions · 90 min</span></div>
+  <p class="qtext">How the ${EXAM_N} questions are picked</p>
+  <p>Like the real exam, the mock exam draws a fixed number of questions from each exam domain, in proportion to its weight. Within a domain, questions are random, so new and old questions are equally likely. You get no feedback until the end.</p>
+  <div class="xrows">${Object.keys(D).map(k=>`<div class="xrow"><span>${esc(D[k][0])}</span><em>${QUOTA[k]} questions · ${D[k][1]}%</em><div class="meter"><div style="width:${D[k][1]*100/28}%"></div></div></div>`).join("")}</div>
+  <p class="hint">The weights are the ones reported for the current exam outline. Confluent may change them, so check the official exam guide.</p>
+  <div class="row"><button class="btn go" id="bGo">Start the mock exam</button><button class="btn" id="bAgain">Back to a sprint</button></div>`;
+  $("bGo").focus();
+}
+function startExam(){
+  const qs=[];for(const k in D){const pool=Q.filter(q=>TD[q.t]===k);qs.push(...shuffle(pool.slice()).slice(0,QUOTA[k]))}
+  begin({qs:shuffle(qs),dur:5400,exam:true,label:"Mock exam"});
+}
 function tick(){
   if(!S||S.over)return;const left=Math.max(0,S.dur-Math.floor((Date.now()-S.t0)/1000));
   if(S.exam&&!left){finish();return}
@@ -358,7 +425,7 @@ function renderQ(){
   const back=S.i<S.n0?"It comes back at the end.":"It stays in today's review.";
   const msg=S.guess?"Marked as a guess. "+back:ok?"Correct.":"Not quite. "+back;
   const links=`${S.unf||S.soft?"":`<button class="link" id="bUnf">Show everything (Esc)</button>`}${S.exam?`<button class="link" id="bFin">Finish exam now</button>`:""}`;
-  $("card").innerHTML=`<div class="qmeta"><span>${esc(S.label)}${S.exam?"":" · "+esc(T[q.t])}</span><span>${S.i+1} of ${S.qs.length}${S.i>=S.n0?" · second try":""}</span></div>
+  $("card").innerHTML=`<div class="qmeta"><span>${esc(S.label)}${S.exam?"":" · "+esc(T[q.t])+" · "+why(q)}</span><span>${S.i+1} of ${S.qs.length}${S.i>=S.n0?" · second try":""}</span></div>
   <div class="tbar"><div id="tb"></div></div>
   <p class="qtext">${esc(q.q)}</p><div class="opts">${opts}</div>
   ${a?`<div class="fb${ok?"":" no"}"><b>${msg}</b><p>${esc(q.e)}</p></div>`:""}
@@ -412,12 +479,16 @@ function renderExam(mins){
   const n=S.qs.length,pct=Math.round(S.ok/n*100),skipped=n-S.res.length,by={};
   for(const q of S.qs){by[q.t]=by[q.t]||[0,0];by[q.t][1]++}
   for(const x of S.res)if(x.ok)by[x.q.t][0]++;
-  const rows=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
+  const rows=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]),dom={};
+  for(const q of S.qs){const k=TD[q.t];dom[k]=dom[k]||[0,0];dom[k][1]++}
+  for(const x of S.res)if(x.ok)dom[TD[x.q.t]][0]++;
   const miss=S.res.filter(x=>!x.ok);
   S.end=rows.length?rows[0][0]:null;
   $("card").innerHTML=`<div class="qmeta"><span>Mock exam finished in ${mins} min</span><span>${n} questions</span></div>
   <div class="big">${pct}%</div>
   <p class="qtext">${S.ok} of ${n} correct${skipped?`, ${skipped} not answered`:""}. ${pct>=75?"That's a comfortable margin. Confluent doesn't publish the pass mark, so aim to stay above 75% here.":"Confluent doesn't publish the pass mark. Aim for 75% or more here before you book."}</p>
+  <h3 class="xh">By exam domain</h3>
+  <div class="xrows">${Object.keys(D).filter(k=>dom[k]).map(k=>{const[r,c]=dom[k];return`<div class="xrow"><span>${esc(D[k][0])}</span><em>${r}/${c} · ${Math.round(r/c*100)}%</em><div class="meter"><div style="width:${Math.round(r/c*100)}%"></div></div></div>`}).join("")}</div>
   <h3 class="xh">By topic, weakest first</h3>
   <div class="xrows">${rows.map(([t,[r,c]])=>`<div class="xrow"><span>${esc(T[t])}</span><em>${r}/${c}</em><div class="meter"><div style="width:${Math.round(r/c*100)}%"></div></div></div>`).join("")}</div>
   ${miss.length?`<details class="xmiss"><summary>Review the ${miss.length} you missed</summary>${miss.map(x=>`<div class="xm"><p class="xq">${esc(x.q.q)}</p><p><b>Answer:</b> ${esc(x.q.o[0])}</p><p class="hint">${esc(x.q.e)}</p></div>`).join("")}</details>`:""}
@@ -453,13 +524,14 @@ $("card").addEventListener("click",e=>{
   if(e.target.closest("#bGuess"))return guess();
   if(e.target.closest("#bUnf"))return unfocus();
   if(e.target.closest("#bFin"))return finish();
+  if(e.target.closest("#bGo"))return startExam();
   if(e.target.closest("#bAgain"))return start();
   if(e.target.closest("#bWeak"))return start(S&&S.end);
 });
 $("mastery").addEventListener("click",e=>{const b=e.target.closest(".mrow");if(b)start(b.dataset.t)});
 $("bSprint").addEventListener("click",()=>start());
 $("bMiss").addEventListener("click",()=>start(null,true));
-$("bExam").addEventListener("click",startExam);
+$("bExam").addEventListener("click",examIntro);
 let armed=false;
 $("bReset").addEventListener("click",()=>{
   if(!armed){armed=true;$("bReset").textContent="Click again to erase all progress";setTimeout(()=>{armed=false;$("bReset").textContent="Reset all progress"},4000);return}
