@@ -338,10 +338,10 @@ function begin(o){
   S=Object.assign({i:0,ch:null,ord:shuffle([0,1,2,3]),ok:0,done:0,again:new Set(),wrongT:{},res:[],t0:Date.now(),unf:false,guess:false},o);
   S.n0=S.qs.length;clearInterval(timer);timer=setInterval(tick,1000);window.scrollTo(0,0);renderQ();
 }
-function start(topic,dueOnly){
+function start(topic,dueOnly,soft){
   const qs=pick(10,topic,dueOnly);
   if(!qs.length){S=null;renderEmpty();return}
-  begin({qs:shuffle(qs),dur:300,label:dueOnly?"Due today":topic?T[topic]+" drill":"Mixed sprint"});
+  begin({qs:shuffle(qs),dur:300,label:dueOnly?"Due today":topic?T[topic]+" drill":"Mixed sprint",soft:!!soft});
 }
 function startExam(){begin({qs:shuffle(Q.slice()).slice(0,60),dur:5400,exam:true,label:"Mock exam"})}
 function tick(){
@@ -351,13 +351,13 @@ function tick(){
   if(l)l.textContent=left?clock(left)+" left":"Time's up. Finish this one, then take a break";
 }
 function renderQ(){
-  focus(!S.unf);
+  focus(!S.unf&&!S.soft);
   const q=S.qs[S.i],a=S.ch!==null,right=S.ord.indexOf(0),ok=a&&S.ch===right&&!S.guess;
   const opts=S.ord.map((oi,k)=>{let c="opt";if(a&&k===right)c+=" right";else if(a&&k===S.ch)c+=" wrong";
     return`<button class="${c}" data-k="${k}"${a?" disabled":""}><kbd>${k+1}</kbd><span>${esc(q.o[oi])}</span></button>`}).join("");
   const back=S.i<S.n0?"It comes back at the end.":"It stays in today's review.";
   const msg=S.guess?"Marked as a guess. "+back:ok?"Correct.":"Not quite. "+back;
-  const links=`${S.unf?"":`<button class="link" id="bUnf">Show everything (Esc)</button>`}${S.exam?`<button class="link" id="bFin">Finish exam now</button>`:""}`;
+  const links=`${S.unf||S.soft?"":`<button class="link" id="bUnf">Show everything (Esc)</button>`}${S.exam?`<button class="link" id="bFin">Finish exam now</button>`:""}`;
   $("card").innerHTML=`<div class="qmeta"><span>${esc(S.label)}${S.exam?"":" · "+esc(T[q.t])}</span><span>${S.i+1} of ${S.qs.length}${S.i>=S.n0?" · second try":""}</span></div>
   <div class="tbar"><div id="tb"></div></div>
   <p class="qtext">${esc(q.q)}</p><div class="opts">${opts}</div>
@@ -373,7 +373,7 @@ function record(q,ok){
 }
 function answer(k){
   if(!S||S.over||S.ch!==null||S.i>=S.qs.length)return;
-  const q=S.qs[S.i],ok=S.ord[k]===0;S.done++;if(ok)S.ok++;
+  const q=S.qs[S.i],ok=S.ord[k]===0;S.done++;if(ok)S.ok++;S.soft=false;
   if(S.exam){S.res.push({q,ok});record(q,ok);S.i++;S.ord=shuffle([0,1,2,3]);if(S.i>=S.qs.length)finish();else renderQ();return}
   S.ch=k;
   if(!ok){S.wrongT[q.t]=(S.wrongT[q.t]||0)+1;if(!S.again.has(q.id)){S.again.add(q.id);S.qs.push(q)}}
@@ -471,7 +471,7 @@ document.addEventListener("keydown",e=>{
   const n="1234".indexOf(e.key);if(n>=0&&S&&!S.over&&S.ch===null&&S.i<S.qs.length){e.preventDefault();return answer(n)}
   if(e.key==="Enter"&&S&&!S.over&&S.ch!==null&&document.activeElement.id!=="bNext"){e.preventDefault();next()}
 });
-const boot=d=>{load();if(!st.n&&d&&d.st&&d.st.s){st=d.st;migrate()}renderSide();start()};
+const boot=d=>{load();if(!st.n&&d&&d.st&&d.st.s){st=d.st;migrate()}renderSide();start(null,false,true)};
 if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>({st}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
