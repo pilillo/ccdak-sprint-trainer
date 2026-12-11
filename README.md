@@ -6,6 +6,7 @@ A free, single-page study tool for the **Confluent Certified Developer for Apach
 
 ## How it works
 
+- **Learn first.** 26 illustrated micro-lessons (3–5 minutes each), grouped by exam domain. Each has a diagram, the key configs with their defaults, common exam traps and a recap, and ends with a 10-question quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them here on GitHub.
 - **Opens on a start card.** Nothing is timed until you choose to start.
 - **10-question sprints**, about 5 minutes each, in **focus mode**: only the question is on screen. Press `Esc` to see the whole page.
 - **Instant feedback.** Every answer comes with a short explanation.
@@ -46,11 +47,16 @@ See [SYLLABUS.md](SYLLABUS.md) for the full list of concepts, as a checklist.
 
 ## Run it locally
 
-It's a single HTML file with no build step. Open `index.html` in a browser.
+There's no build step, but the lessons load with `fetch`, so serve the folder instead of opening the file directly:
+
+```bash
+python3 -m http.server
+# then open http://localhost:8000
+```
 
 ## Contributing
 
-Found a wrong answer, an outdated fact or a confusing explanation? Open an issue or a pull request. The questions are in the `RAW` array in `index.html`. Each one is written as `[topic, question, [correct, wrong, wrong, wrong], explanation]`, and the options are shuffled when shown.
+Found a wrong answer, an outdated fact or a confusing explanation? Open an issue or a pull request. Lessons are Markdown files in `lessons/`, listed in order in `lessons/index.json`. The questions are in the `RAW` array in `index.html`. Each one is written as `[topic, question, [correct, wrong, wrong, wrong], explanation]`, and the options are shuffled when shown.
 
 ## Disclaimer
 

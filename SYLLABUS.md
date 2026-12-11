@@ -2,7 +2,7 @@
 
 This list covers what you need for the **Confluent Certified Developer for Apache Kafka (CCDAK)** exam. The topics and concepts are standard Apache Kafka and Confluent Platform knowledge. Every question in the trainer is original.
 
-Each heading matches a topic in the trainer. Tick items off as you go.
+Each heading matches a topic in the trainer, and every topic has short lessons in the trainer's Learn tab (also readable in [`lessons/`](lessons/)). Tick items off as you go.
 
 The exam itself is organised in six domains. These are the weights reported for the current outline (check the official exam guide, as they can change): Application development 28%, Kafka fundamentals 23%, Kafka Connect 15%, Observability 13%, Kafka Streams 12%, Application testing 8%. The trainer's mock exam draws its 60 questions in these proportions.
 

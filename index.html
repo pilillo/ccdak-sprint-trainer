@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CCDAK sprint trainer</title>
-<meta name="claude:search" content="A study trainer for the Confluent Certified Developer for Apache Kafka exam. You answer one multiple-choice question at a time in short ten-question sprints with a distraction-free focus mode, get an instant explanation, and missed questions come back on a spaced-repetition schedule. A 60-question timed mock exam is weighted by exam domain and gives a score per domain and topic. Progress is drawn as a Kafka partition log of numbered records, with mastery bars per topic and one-screen cheat sheets. Like flashcards or a quiz app for Kafka, Streams, Connect and Schema Registry.">
+<meta name="claude:search" content="A study trainer for the Confluent Certified Developer for Apache Kafka exam. You read short illustrated lessons on each exam topic, then answer one multiple-choice question at a time in short ten-question sprints with a distraction-free focus mode, get an instant explanation, and missed questions come back on a spaced-repetition schedule. A 60-question timed mock exam is weighted by exam domain and gives a score per domain and topic. Progress is drawn as a Kafka partition log of numbered records, with mastery bars per topic and one-screen cheat sheets. Like flashcards or a quiz app for Kafka, Streams, Connect and Schema Registry.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -103,20 +103,69 @@ footer a{color:inherit}
 .how{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
 .how h3{font-size:16px;margin:0 0 6px}
 .how p{margin:0 0 8px}
+.v-practice,.v-learn,.v-lesson{display:none}
+body[data-view=practice] .v-practice,body[data-view=learn] .v-learn,body[data-view=lesson] .v-lesson{display:block}
+.focus .tabs{display:none}
+.tabs{border-bottom:1.5px solid var(--ink);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{min-height:48px;display:inline-flex;align-items:center;padding:0 18px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:5px 5px 0 0}
+.tabs a:hover{background:var(--plane)}
+.tabs a[aria-current]{background:var(--y);color:#111}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.lhead h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lprog{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.next{background:var(--plane);border-radius:6px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.next b{font-size:22px;line-height:1.2}
+.doms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
+.dom h3{font-size:18px;margin:22px 0 6px}
+.lrow{display:grid;grid-template-columns:2em minmax(0,1fr) auto 1.4em;gap:10px;align-items:center;min-height:48px;padding:8px 8px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.lrow:hover{background:var(--plane)}
+.lrow .n,.lrow .mn{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.lrow .t{font-weight:500}
+.lrow .ck{color:var(--ok);font-weight:800}
+.lesson{max-width:70ch;margin:0 auto;font-size:17px;line-height:1.6}
+.lesson h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 14px;text-wrap:balance}
+.lesson h2{font-size:22px;margin:30px 0 8px}
+.lesson .scroll{margin:12px 0}
+.lesson table{border-collapse:collapse;width:100%;font-size:15px}
+.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+.lesson th{border-bottom:1.5px solid var(--ink)}
+.lesson pre{background:var(--plane);padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:14px;line-height:1.5}
+.lesson pre code{background:none;padding:0}
+.lesson :not(pre)>code{background:var(--plane)}
+.lesson li{margin-bottom:4px}
+.lmeta{color:var(--mute);font-size:14px;margin:0}
+.lmeta a,.lsn a,.slinks a{color:inherit}
+.lsn{margin-top:8px!important}
+.slinks{font-size:14px;margin:10px 0 0}
+.lbar{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--ink);padding:10px max(5vw,16px);display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dia{overflow-x:auto;margin:18px 0 8px}
+.dia svg{display:block;width:100%;min-width:520px;height:auto}
+.dia text{fill:var(--ink);font:15px "Hanken Grotesk",sans-serif}
+.dia .m{fill:var(--mute)}
+.dia .ty{fill:#111}
+.dia .b{fill:var(--plane);stroke:var(--ink);stroke-width:1.5}
+.dia .y{fill:var(--y);stroke:#111;stroke-width:1.5}
+.dia .o{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.dia .g{fill:var(--ok)}
+.dia .r{fill:var(--bad)}
+.dia .f{fill:var(--ink)}
+.dia .ln{stroke:var(--ink);stroke-width:1.5;fill:none}
 @media(prefers-reduced-motion:reduce){.tbar div{transition:none}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap top">
   <div><h1>CCDAK sprint trainer</h1>
-  <p>Ten questions, about five minutes, drawn from a bank of about 200. You get an explanation straight away, and any question you miss comes back at the end of the sprint. Keys: 1–4 to answer, Enter for the next one, Esc to show the whole page.</p></div>
+  <p>Learn each topic in a 3–5 minute lesson, then test it with a 10-question sprint. Questions you miss come back on a spaced schedule. Progress is saved in this browser.</p></div>
   <div class="stats"><div class="stat"><b id="sN">0</b><span>answered</span></div><div class="stat"><b id="sA">–</b><span>accuracy</span></div><div class="stat"><b id="sM">0</b><span>due today</span></div></div>
 </div></header>
-<section class="logband band"><div class="wrap">
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#learn" data-v="learn">Learn</a><a href="#practice" data-v="practice">Practice</a><a href="#exam" data-v="exam">Mock exam</a></div></nav>
+<section class="logband band v-practice"><div class="wrap">
   <div class="loghead"><span>Your study log: every answer is appended as a record</span><span id="logNote"></span></div>
   <div class="strip" id="strip" aria-label="Recent answers"></div>
 </div></section>
-<main class="band"><div class="wrap main">
+<main class="band v-practice"><div class="wrap main">
   <section class="qcard" id="card" aria-live="polite"></section>
   <aside class="side">
     <h2>Mastery by topic</h2>
@@ -137,12 +186,15 @@ footer a{color:inherit}
     </div>
   </aside>
 </div></main>
-<section class="band sheets"><div class="wrap">
+<section class="band sheets v-practice"><div class="wrap">
   <h2>One-screen cheat sheets</h2>
-  <p>Read one card when you can't face a quiz. Each card fits in about two minutes.</p>
+  <p>Read one card when you can't face a quiz. Each card fits in about two minutes and links to the full lessons.</p>
   <div class="grid" id="sheets"></div>
 </div></section>
+<section class="band v-learn" id="learnView"><div class="wrap" id="learnBody"><p>Loading lessons…</p></div></section>
+<section class="v-lesson" id="lessonView"><div class="band"><article class="lesson" id="lessonBody"></article></div><div class="lbar" id="lbar"></div></section>
 <footer class="band"><div class="wrap">All questions and explanations are original and written to match the standard exam topics. They are not copied from the real exam. Facts follow the Apache Kafka and Confluent documentation. Check the current exam format at <a href="https://www.confluent.io/certification/">confluent.io/certification</a>.<br>Not affiliated with, endorsed by, or sponsored by Confluent, Inc. or the Apache Software Foundation. Confluent and CCDAK are trademarks of Confluent, Inc.; Apache Kafka is a trademark of the Apache Software Foundation. MIT licensed.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
 {
 const T={fund:"Fundamentals",prod:"Producers",cons:"Consumers",stor:"Topics & storage",str:"Kafka Streams",con:"Kafka Connect",sr:"Schema Registry",ksql:"ksqlDB",ops:"Security",mon:"Monitoring",cli:"CLI & admin",rest:"REST Proxy",test:"Testing"};
@@ -370,10 +422,10 @@ test:["Unit-test clients with <code>MockProducer</code> (history, errorNext) and
 rest:["REST Proxy = produce and consume over HTTP for apps without a Kafka client.","Produce: <code>POST /topics/&lt;topic&gt;</code> with a Content-Type for the format.","Consume: create a consumer instance, subscribe, GET records, delete the instance at the end.","Avro: send the schema or a <code>value_schema_id</code>; the proxy talks to Schema Registry."]
 };
 const KEY="ccdak-trainer-v1";
-let st={s:{},n:0,log:[],b:{}};
+let st={s:{},n:0,log:[],b:{},read:{}};
 const today=()=>{const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)};
 const GAP=[0,1,3,7,16,35];
-const migrate=()=>{st.b=st.b||{};const t=today();for(const id in st.s)if(!st.b[id])st.b[id]=st.s[id][2]?[1,t+1]:[0,t]};
+const migrate=()=>{st.b=st.b||{};st.read=st.read||{};const t=today();for(const id in st.s)if(!st.b[id])st.b[id]=st.s[id][2]?[1,t+1]:[0,t]};
 const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.s)st=v}catch(e){}migrate()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -382,7 +434,7 @@ const srs=(id,ok)=>{const t=today(),b=st.b[id]||[0,t];if(ok){b[0]=Math.min(b[0]+
 const due=()=>{const t=today();return Q.filter(q=>st.b[q.id]&&st.b[q.id][1]<=t)};
 const focus=on=>document.body.classList.toggle("focus",on);
 const clock=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
-let S=null,timer=null;
+let S=null,timer=null,L=[],LERR=false;const MD={};
 function pick(n,topic,dueOnly){
   const t=today(),pool=dueOnly?due():Q.filter(q=>!topic||q.t===topic);
   return pool.map(q=>{const b=st.b[q.id];const w=!b?3:b[1]<=t?6+(t-b[1])*.5:-Math.min(4,b[1]-t);return[q,w+Math.random()*3]}).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
@@ -423,13 +475,14 @@ function renderQ(){
   const q=S.qs[S.i],a=S.ch!==null,right=S.ord.indexOf(0),ok=a&&S.ch===right&&!S.guess;
   const opts=S.ord.map((oi,k)=>{let c="opt";if(a&&k===right)c+=" right";else if(a&&k===S.ch)c+=" wrong";
     return`<button class="${c}" data-k="${k}"${a?" disabled":""}><kbd>${k+1}</kbd><span>${esc(q.o[oi])}</span></button>`}).join("");
+  const lk=a&&!ok&&!S.exam?lessonFor(q):null;
   const back=S.i<S.n0?"It comes back at the end.":"It stays in today's review.";
   const msg=S.guess?"Marked as a guess. "+back:ok?"Correct.":"Not quite. "+back;
   const links=`${S.unf||S.soft?"":`<button class="link" id="bUnf">Show everything (Esc)</button>`}${S.exam?`<button class="link" id="bFin">Finish exam now</button>`:""}`;
   $("card").innerHTML=`<div class="qmeta"><span>${esc(S.label)}${S.exam?"":" · "+esc(T[q.t])+" · "+why(q)}</span><span>${S.i+1} of ${S.qs.length}${S.i>=S.n0?" · second try":""}</span></div>
   <div class="tbar"><div id="tb"></div></div>
   <p class="qtext">${esc(q.q)}</p><div class="opts">${opts}</div>
-  ${a?`<div class="fb${ok?"":" no"}"><b>${msg}</b><p>${esc(q.e)}</p></div>`:""}
+  ${a?`<div class="fb${ok?"":" no"}"><b>${msg}</b><p>${esc(q.e)}</p>${lk?`<p class="lsn"><a href="#learn-${esc(lk.id)}">Read the lesson: ${esc(lk.title)}</a></p>`:""}</div>`:""}
   <div class="row">${a?`<button class="btn go" id="bNext">${S.i+1<S.qs.length?"Next question":"See my score"}</button>${ok?`<button class="btn" id="bGuess">I guessed</button>`:""}<span class="hint">Enter for next</span>`:`<span class="hint" id="tl"></span>${S.exam?`<span class="hint">No feedback until the end.</span>`:""}`}${links}</div>`;
   tick();
   if(a)$("bNext").focus();
@@ -492,21 +545,22 @@ function renderExam(mins){
   <div class="xrows">${Object.keys(D).filter(k=>dom[k]).map(k=>{const[r,c]=dom[k];return`<div class="xrow"><span>${esc(D[k][0])}</span><em>${r}/${c} · ${Math.round(r/c*100)}%</em><div class="meter"><div style="width:${Math.round(r/c*100)}%"></div></div></div>`}).join("")}</div>
   <h3 class="xh">By topic, weakest first</h3>
   <div class="xrows">${rows.map(([t,[r,c]])=>`<div class="xrow"><span>${esc(T[t])}</span><em>${r}/${c}</em><div class="meter"><div style="width:${Math.round(r/c*100)}%"></div></div></div>`).join("")}</div>
-  ${miss.length?`<details class="xmiss"><summary>Review the ${miss.length} you missed</summary>${miss.map(x=>`<div class="xm"><p class="xq">${esc(x.q.q)}</p><p><b>Answer:</b> ${esc(x.q.o[0])}</p><p class="hint">${esc(x.q.e)}</p></div>`).join("")}</details>`:""}
+  ${miss.length?`<details class="xmiss"><summary>Review the ${miss.length} you missed</summary>${miss.map(x=>`<div class="xm"><p class="xq">${esc(x.q.q)}</p><p><b>Answer:</b> ${esc(x.q.o[0])}</p>${(lx=>lx?`<p class="lsn"><a href="#learn-${esc(lx.id)}">Lesson: ${esc(lx.title)}</a></p>`:"")(lessonFor(x.q))}<p class="hint">${esc(x.q.e)}</p></div>`).join("")}</details>`:""}
   <div class="row">${S.end?`<button class="btn go" id="bWeak">Drill ${esc(T[S.end])}</button>`:""}<button class="btn" id="bAgain">Mixed sprint</button></div>`;
 }
 function home(){
   clearInterval(timer);S=null;focus(false);
-  const d=due().length,fresh=!st.n;
+  const d=due().length,fresh=!st.n,nx=L.find(l=>!st.read[l.id]);
+  const rd=nx?`<a class="btn${fresh?" go":""}" href="#learn-${esc(nx.id)}">Read lesson ${L.indexOf(nx)+1}: ${esc(nx.title)}</a>`:"";
   $("card").innerHTML=`<div class="qmeta"><span>${fresh?"Welcome":"Welcome back"}</span><span>Nothing is timed until you start</span></div>
-  <p class="qtext">${fresh?"Take a minute to look around. Start when you're ready.":d?`You have ${d} question${d>1?"s":""} due for review today.`:"Nothing is due today. A fresh sprint keeps you moving."}</p>
+  <p class="qtext">${fresh?"New here? Start with a short lesson, then test yourself.":d?`You have ${d} question${d>1?"s":""} due for review today.`:"Nothing is due today. A fresh sprint keeps you moving."}</p>
   <ul class="steps">
-    <li><b>Sprint:</b> 10 questions, about 5 minutes. After each answer you see why it's right or wrong.</li>
+    <li><b>Learn:</b> 26 lessons of 3–5 minutes, in the Learn tab. Each ends with a quiz on the same topic.</li>
+    <li><b>Sprint:</b> 10 questions, about 5 minutes. After each answer you see why it's right or wrong, with a link to the lesson if you missed it.</li>
     <li><b>Focus mode:</b> once you answer the first question, only the question is shown. Press Esc to see everything again.</li>
     <li><b>Keys:</b> 1–4 to answer, Enter for the next question.</li>
-    <li><b>Not ready for questions?</b> Read a cheat sheet below, or check how questions are picked in the sidebar.</li>
   </ul>
-  <div class="row">${d?`<button class="btn go" id="bDue">Review ${d} due today</button><button class="btn" id="bAgain">Start a mixed sprint</button>`:`<button class="btn go" id="bAgain">Start a 10-question sprint</button>`}<button class="btn" id="bEx">Mock exam</button></div>`;
+  <div class="row">${fresh?rd+`<button class="btn" id="bAgain">Start a 10-question sprint</button>`:(d?`<button class="btn go" id="bDue">Review ${d} due today</button><button class="btn" id="bAgain">Start a mixed sprint</button>`:`<button class="btn go" id="bAgain">Start a 10-question sprint</button>`)+rd}<button class="btn" id="bEx">Mock exam</button></div>`;
 }
 function renderEmpty(){
   focus(false);
@@ -531,7 +585,68 @@ function renderSide(){
   $("logNote").textContent=st.n?`${L.filter(x=>x[1]).length} of the last ${L.length} correct`:"Empty partition. Answer a question to write offset 0";
 }
 const unfocus=()=>{if(S&&!S.over){S.unf=true;focus(false);renderQ()}};
-$("sheets").innerHTML=Object.keys(T).map(t=>`<div class="sheet"><h3>${esc(T[t])}</h3><ul>${SHEETS[t].map(f=>`<li>${f}</li>`).join("")}</ul></div>`).join("");
+function renderSheets(){
+  $("sheets").innerHTML=Object.keys(T).map(t=>{const ls=L.filter(l=>l.topic===t);
+    return`<div class="sheet"><h3>${esc(T[t])}</h3><ul>${SHEETS[t].map(f=>`<li>${f}</li>`).join("")}</ul>${ls.length?`<p class="slinks">Lessons: ${ls.map(l=>`<a href="#learn-${esc(l.id)}">${esc(l.title)}</a>`).join(", ")}</p>`:""}</div>`}).join("");
+}
+function lessonFor(q){
+  const c=L.filter(l=>l.topic===q.t);if(!c.length)return null;
+  const s=(q.q+" "+q.o[0]+" "+q.e).toLowerCase();let best=c[0],bs=0;
+  for(const l of c){const n=(l.keys||[]).filter(k=>s.includes(k)).length;if(n>bs){bs=n;best=l}}
+  return best;
+}
+const learnError=()=>`<p>The lessons couldn't load. If you opened index.html straight from disk, start a local web server in the folder (<code>python3 -m http.server</code>) and open <code>http://localhost:8000</code>.</p>`;
+function view(v){
+  document.body.dataset.view=v;if(v!=="practice")focus(false);
+  const h=location.hash.slice(1),cur=h==="exam"?"exam":h==="practice"?"practice":"learn";
+  for(const a of document.querySelectorAll(".tabs a")){if(a.dataset.v===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
+}
+function renderLearn(){
+  const b=$("learnBody");
+  if(!L.length){b.innerHTML=LERR?learnError():"<p>Loading lessons…</p>";return}
+  const done=L.filter(l=>st.read[l.id]).length,nx=L.find(l=>!st.read[l.id]);
+  b.innerHTML=`<div class="lhead"><h2>Learn the theory first</h2><p class="lprog">${done} of ${L.length} lessons read. Each lesson takes 3 to 5 minutes and ends with a 10-question quiz on the same topic.</p></div>
+  ${nx?`<div class="next"><div><span class="hint">Next up · lesson ${L.indexOf(nx)+1} of ${L.length}</span><br><b>${esc(nx.title)}</b><br><span class="hint">${esc(D[nx.domain][0])} · ${nx.minutes} min</span></div><a class="btn go" href="#learn-${esc(nx.id)}">Read it</a></div>`
+  :`<div class="next"><div><b>You've read every lesson.</b><br><span class="hint">Try the mock exam to see where you stand.</span></div><a class="btn go" href="#exam">Mock exam</a></div>`}
+  <div class="doms">${Object.keys(D).map(k=>`<div class="dom"><h3>${esc(D[k][0])} <span class="hint">· ${D[k][1]}% of the exam</span></h3>${L.map((l,i)=>l.domain!==k?"":`<a class="lrow" href="#learn-${esc(l.id)}"><span class="n">${i+1}</span><span class="t">${esc(l.title)}</span><span class="mn">${l.minutes} min</span><span class="ck" aria-label="${st.read[l.id]?"read":"not read"}">${st.read[l.id]?"✓":""}</span></a>`).join("")}</div>`).join("")}</div>`;
+}
+function renderLbar(l,i){
+  const n=L[i+1],r=st.read[l.id];$("lbar").dataset.id=l.id;
+  $("lbar").innerHTML=`<button class="btn" id="bRead">${r?"✓ Read":"Mark as read"}</button><button class="btn go" id="bQuiz">Quiz me: 10 ${esc(T[l.topic])} questions</button>${n?`<a class="btn" href="#learn-${esc(n.id)}">Next lesson</a>`:`<a class="btn" href="#learn">All lessons</a>`}`;
+}
+async function showLesson(id){
+  view("lesson");
+  if(!L.length&&!LERR){$("lessonBody").innerHTML=`<p class="lmeta">Loading…</p>`;$("lbar").innerHTML="";return}
+  const i=L.findIndex(l=>l.id===id);
+  if(i<0){$("lessonBody").innerHTML=L.length?`<p>Lesson not found. <a href="#learn">All lessons</a></p>`:learnError();$("lbar").innerHTML="";return}
+  const l=L[i];
+  if(!MD[id]){$("lessonBody").innerHTML=`<p class="lmeta">Loading…</p>`;$("lbar").innerHTML="";
+    try{const r=await fetch("lessons/"+l.file);if(!r.ok)throw new Error(r.status);MD[id]=await r.text()}
+    catch(e){$("lessonBody").innerHTML="<p>This lesson couldn't load. Check your connection and reload the page.</p>";return}}
+  if(location.hash.slice(1)!=="learn-"+id)return;
+  let h=window.marked?window.marked.parse(MD[id]):`<pre>${esc(MD[id])}</pre>`;
+  h=h.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,"</table></div>");
+  $("lessonBody").innerHTML=`<p class="lmeta"><a href="#learn">All lessons</a> · Lesson ${i+1} of ${L.length} · ${esc(D[l.domain][0])} · ${l.minutes} min</p>`+h;
+  renderLbar(l,i);window.scrollTo(0,0);
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith("learn-"))return showLesson(h.slice(6));
+  if(h==="practice"){view("practice");if(!S||S.over)home();return}
+  if(h==="exam"){view("practice");if(!(S&&S.exam&&!S.over))examIntro();return}
+  view("learn");renderLearn();
+}
+const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
+async function loadLessons(){
+  try{const r=await fetch("lessons/index.json");if(!r.ok)throw new Error(r.status);L=await r.json()}catch(e){LERR=true;L=[]}
+  renderSheets();
+}
+$("lbar").addEventListener("click",e=>{
+  const id=$("lbar").dataset.id,i=L.findIndex(l=>l.id===id);if(i<0)return;
+  if(e.target.closest("#bRead")){if(st.read[id])delete st.read[id];else st.read[id]=today();save();renderLbar(L[i],i);return}
+  if(e.target.closest("#bQuiz")){st.read[id]=st.read[id]||today();save();view("practice");if(location.hash!=="#practice")location.hash="practice";start(L[i].topic)}
+});
+renderSheets();
 $("card").addEventListener("click",e=>{
   const o=e.target.closest(".opt");if(o)return answer(+o.dataset.k);
   if(e.target.closest("#bNext"))return next();
@@ -539,28 +654,29 @@ $("card").addEventListener("click",e=>{
   if(e.target.closest("#bUnf"))return unfocus();
   if(e.target.closest("#bFin"))return finish();
   if(e.target.closest("#bGo"))return startExam();
-  if(e.target.closest("#bHome"))return home();
+  if(e.target.closest("#bHome"))return go("practice");
   if(e.target.closest("#bDue"))return start(null,true);
-  if(e.target.closest("#bEx"))return examIntro();
+  if(e.target.closest("#bEx"))return go("exam");
   if(e.target.closest("#bAgain"))return start();
   if(e.target.closest("#bWeak"))return start(S&&S.end);
 });
 $("mastery").addEventListener("click",e=>{const b=e.target.closest(".mrow");if(b)start(b.dataset.t)});
 $("bSprint").addEventListener("click",()=>start());
 $("bMiss").addEventListener("click",()=>start(null,true));
-$("bExam").addEventListener("click",examIntro);
+$("bExam").addEventListener("click",()=>go("exam"));
 let armed=false;
 $("bReset").addEventListener("click",()=>{
   if(!armed){armed=true;$("bReset").textContent="Click again to erase all progress";setTimeout(()=>{armed=false;$("bReset").textContent="Reset all progress"},4000);return}
-  armed=false;st={s:{},n:0,log:[],b:{}};save();$("bReset").textContent="Reset all progress";renderSide();start();
+  armed=false;st={s:{},n:0,log:[],b:{},read:{}};save();$("bReset").textContent="Reset all progress";renderSide();home();
 });
 document.addEventListener("keydown",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(document.body.dataset.view!=="practice")return;
   if(e.key==="Escape")return unfocus();
   const n="1234".indexOf(e.key);if(n>=0&&S&&!S.over&&S.ch===null&&S.i<S.qs.length){e.preventDefault();return answer(n)}
   if(e.key==="Enter"&&S&&!S.over&&S.ch!==null&&document.activeElement.id!=="bNext"){e.preventDefault();next()}
 });
-const boot=d=>{load();if(!st.n&&d&&d.st&&d.st.s){st=d.st;migrate()}renderSide();home()};
+const boot=d=>{load();if(!st.n&&d&&d.st&&d.st.s){st=d.st;migrate()}renderSide();window.addEventListener("hashchange",route);route();loadLessons().then(()=>{const v=document.body.dataset.view;if(v==="learn"||v==="lesson")route()})};
 if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>({st}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
