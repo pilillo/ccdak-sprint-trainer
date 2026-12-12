@@ -23,6 +23,13 @@ The log cleaner keeps **at least the latest value for each key** and removes old
 | `max.request.size` | 1 MB | Producer: largest request |
 | `max.partition.fetch.bytes` / `fetch.max.bytes` | 1 MB / 50 MB | Consumer fetch limits |
 
+## Tiered storage
+With tiered storage (KIP-405, production-ready since Kafka 3.9), closed segments are copied to cheap remote storage such as S3, and only recent data stays on the broker's disks.
+- Turn it on with `remote.log.storage.system.enable=true` on the broker and `remote.storage.enable=true` on the topic.
+- `retention.ms` / `retention.bytes` still set the **total** retention. `local.retention.ms` / `local.retention.bytes` set how much stays on local disk.
+- Consumers don't change. Reading old offsets simply fetches from remote storage, more slowly.
+- It works for `cleanup.policy=delete` topics only, not compacted ones.
+
 ## Configs to know
 | Setting | Default | What it does |
 |---|---|---|
@@ -37,6 +44,7 @@ The log cleaner keeps **at least the latest value for each key** and removes old
 - Compaction doesn't mean "exactly one value per key at all times". Older values remain until the cleaner runs, and the active segment isn't cleaned.
 - A tombstone needs a **key**. A null key with a null value means nothing.
 - `retention.bytes` is per partition, not per topic.
+- Tiered storage doesn't change how clients work, and compacted topics can't use it.
 - Change retention for one topic with `kafka-configs --alter --entity-type topics ... --add-config retention.ms=...`. No restart is needed.
 
 ## Recap

@@ -53,6 +53,7 @@ The exam itself is organised in six domains. These are the weights reported for 
 - [ ] Retention: `retention.ms` (7 days), `retention.bytes` (per partition), ms > minutes > hours precedence
 - [ ] Segments: `segment.bytes`, `segment.ms`; the active segment is never cleaned
 - [ ] Topic-level overrides with `kafka-configs`
+- [ ] Tiered storage: `remote.storage.enable`, `local.retention.ms` vs `retention.ms`, delete policy only
 
 ## 5. Kafka Streams
 - [ ] Library model: application instances, tasks, threads, parallelism = input partitions
@@ -62,7 +63,9 @@ The exam itself is organised in six domains. These are the weights reported for 
 - [ ] Repartitioning (`selectKey`, `map`, then group or join); co-partitioning
 - [ ] Joins: stream-stream (windowed), stream-table, table-table, GlobalKTable
 - [ ] Windows: tumbling, hopping, sliding, session; grace period
-- [ ] Serdes; DSL vs Processor API
+- [ ] Serdes; DSL vs Processor API (`process()`, `forward()`, connected state stores)
+- [ ] Punctuators: `STREAM_TIME` vs `WALL_CLOCK_TIME`
+- [ ] Error handling: deserialization, processing and production exception handlers; uncaught exception handler (`REPLACE_THREAD`, `SHUTDOWN_CLIENT`, `SHUTDOWN_APPLICATION`)
 - [ ] `processing.guarantee=exactly_once_v2`
 - [ ] Testing with `TopologyTestDriver`
 
@@ -119,9 +122,11 @@ The exam itself is organised in six domains. These are the weights reported for 
 - [ ] `kafka-topics`, `kafka-configs`, `kafka-console-producer` / `kafka-console-consumer`
 - [ ] `kafka-consumer-groups` (describe, reset offsets with `--execute`)
 - [ ] `kafka-reassign-partitions`, `kafka-dump-log`, `kafka-acls`
+- [ ] Admin API: `Admin.create`, futures and `ExecutionException`, `createTopics`, `incrementalAlterConfigs`, group offsets and lag from code
 
 ## 12. REST Proxy
 - [ ] Purpose; producing (`POST /topics/<topic>`); stateful consumer instances; Avro with Schema Registry
+- [ ] Content types (`application/vnd.kafka.json.v2+json`), instance expiry, committing offsets, running several proxies
 
 ---
 

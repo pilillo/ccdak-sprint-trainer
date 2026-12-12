@@ -6,7 +6,7 @@ A free, single-page study tool for the **Confluent Certified Developer for Apach
 
 ## How it works
 
-- **Learn first.** 26 illustrated micro-lessons (3–5 minutes each), grouped by exam domain. Each has a diagram, the key configs with their defaults, common exam traps and a recap, and ends with a 10-question quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them here on GitHub.
+- **Learn first.** 28 illustrated micro-lessons (3–5 minutes each), grouped by exam domain. Each has a diagram, the key configs with their defaults, common exam traps and a recap, and ends with a 10-question quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them here on GitHub.
 - **Opens on a start card.** Nothing is timed until you choose to start.
 - **10-question sprints**, about 5 minutes each, in **focus mode**: only the question is on screen. Press `Esc` to see the whole page.
 - **Instant feedback.** Every answer comes with a short explanation.
@@ -18,7 +18,7 @@ A free, single-page study tool for the **Confluent Certified Developer for Apach
 - **Cheat sheets.** One short card per topic, for days when a quiz is too much.
 - Progress is saved in your browser only (localStorage). No accounts and no tracking.
 
-The bank has 226 original questions across 13 topics: fundamentals and KRaft, producers, consumers, topics and storage, Kafka Streams, Kafka Connect, Schema Registry, ksqlDB, security, monitoring, testing, CLI and administration, and REST Proxy.
+The bank has 280 original questions across 13 topics: fundamentals and KRaft, producers, consumers, topics and storage, Kafka Streams, Kafka Connect, Schema Registry, ksqlDB, security, monitoring, testing, CLI and administration, and REST Proxy.
 
 ## How questions are picked
 
