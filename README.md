@@ -12,12 +12,13 @@ A free, single-page study tool for the **Confluent Certified Developer for Apach
 - **Instant feedback.** Every answer comes with a short explanation.
 - **Spaced repetition.** Questions you get right come back after 1, 3, 7, 16 and 35 days. Misses come back at the end of the sprint and stay in "due today". If you got one right by luck, press **I guessed**.
 - **Mock exam.** 60 questions in 90 minutes, weighted by exam domain, with no feedback until the end. Then you get a score per domain and per topic, and a review of every question you missed.
-- **Keyboard friendly.** Press `1`–`4` to answer and `Enter` for the next question.
+- **Exam-style questions.** Situations, code snippets to read, and "choose two" questions like the real exam. The right answer is no longer given away by being the longest option.
+- **Keyboard friendly.** Press `1`–`5` to answer, and `Enter` to check a choose-two answer or go to the next question.
 - **Mastery per topic.** Click a topic to drill only that topic, or press **Review due today** for the questions scheduled for today.
 - **Cheat sheets.** One short card per topic, for days when a quiz is too much.
 - Progress is saved in your browser only (localStorage). No accounts and no tracking.
 
-The bank has 195 original questions across 13 topics: fundamentals and KRaft, producers, consumers, topics and storage, Kafka Streams, Kafka Connect, Schema Registry, ksqlDB, security, monitoring, testing, CLI and administration, and REST Proxy.
+The bank has 226 original questions across 13 topics: fundamentals and KRaft, producers, consumers, topics and storage, Kafka Streams, Kafka Connect, Schema Registry, ksqlDB, security, monitoring, testing, CLI and administration, and REST Proxy.
 
 ## How questions are picked
 
@@ -56,7 +57,7 @@ python3 -m http.server
 
 ## Contributing
 
-Found a wrong answer, an outdated fact or a confusing explanation? Open an issue or a pull request. Lessons are Markdown files in `lessons/`, listed in order in `lessons/index.json`. The questions are in the `RAW` array in `index.html`. Each one is written as `[topic, question, [correct, wrong, wrong, wrong], explanation]`, and the options are shuffled when shown.
+Found a wrong answer, an outdated fact or a confusing explanation? Open an issue or a pull request. Lessons are Markdown files in `lessons/`, listed in order in `lessons/index.json`. The questions are in the `RAW` array in `index.html`. Each one is written as `[topic, question, [correct, wrong, wrong, wrong], explanation]`, and the options are shuffled when shown. For a choose-two question, list both correct options first and add `2` as a fifth field. Put code between triple backticks inside the question text. Keep the correct option about as long as the wrong ones.
 
 ## Disclaimer
 
