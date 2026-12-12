@@ -6,7 +6,7 @@ A free, single-page study tool for the **Confluent Certified Developer for Apach
 
 ## How it works
 
-- **Learn first.** 28 illustrated micro-lessons (3–5 minutes each), grouped by exam domain. Each has a diagram, the key configs with their defaults, common exam traps and a recap, and ends with a 10-question quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them here on GitHub.
+- **Learn first.** 32 illustrated micro-lessons (3–5 minutes each), grouped by exam domain. Each has a diagram, the key configs with their defaults, common exam traps and a recap, and ends with a 10-question quiz on the same topic. The lessons are plain Markdown in [`lessons/`](lessons/), so you can also read them here on GitHub.
 - **Opens on a start card.** Nothing is timed until you choose to start.
 - **10-question sprints**, about 5 minutes each, in **focus mode**: only the question is on screen. Press `Esc` to see the whole page.
 - **Instant feedback.** Every answer comes with a short explanation.
@@ -18,7 +18,7 @@ A free, single-page study tool for the **Confluent Certified Developer for Apach
 - **Cheat sheets.** One short card per topic, for days when a quiz is too much.
 - Progress is saved in your browser only (localStorage). No accounts and no tracking.
 
-The bank has 280 original questions across 13 topics: fundamentals and KRaft, producers, consumers, topics and storage, Kafka Streams, Kafka Connect, Schema Registry, ksqlDB, security, monitoring, testing, CLI and administration, and REST Proxy.
+The bank has 322 original questions across 14 topics: fundamentals and KRaft, producers, consumers, topics and storage, Kafka Streams, Kafka Connect, Schema Registry, ksqlDB, security, monitoring, testing, CLI and administration, scaling and deployment, and REST Proxy. ksqlDB and REST Proxy aren't in the current exam outline, so their lessons are marked optional and the mock exam leaves them out. [SYLLABUS.md](SYLLABUS.md) maps every item of the official outline to its lesson.
 
 ## How questions are picked
 
@@ -35,12 +35,12 @@ A little randomness is added so sprints don't repeat. Each question shows which 
 
 | Exam domain | Weight | Questions | Topics in this trainer |
 |---|---|---|---|
-| Application development | 28% | 17 | Producers, Consumers, Schema Registry, Security, CLI & admin, REST Proxy |
+| Application development | 28% | 17 | Producers, Consumers, Schema Registry, Security |
 | Kafka fundamentals | 23% | 14 | Fundamentals, Topics & storage |
 | Kafka Connect | 15% | 9 | Kafka Connect |
 | Observability | 13% | 8 | Monitoring |
-| Kafka Streams | 12% | 7 | Kafka Streams, ksqlDB |
-| Application testing | 8% | 5 | Testing |
+| Kafka Streams | 12% | 7 | Kafka Streams |
+| Application testing | 8% | 5 | Testing, CLI & admin, Scaling & deployment |
 
 The weights come from public descriptions of the exam outline. Confluent can change them, so check the official exam guide. To change them, edit `D` in `index.html`; the quotas are recalculated automatically.
 

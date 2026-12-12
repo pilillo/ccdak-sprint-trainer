@@ -130,6 +130,72 @@ The exam itself is organised in six domains. These are the weights reported for 
 
 ---
 
+## Official exam outline → lessons
+Every item of the current outline, with the lessons that cover it. ksqlDB and REST Proxy aren't in this outline; their lessons are kept but marked optional.
+
+**Kafka fundamentals**
+| Outline item | Lessons |
+|---|---|
+| Connect to a secured Apache Kafka cluster | Security |
+| Understand delivery guarantees | Producer reliability; Offsets and delivery semantics; Transactions |
+| How consumer groups and partitions interact | Consumer groups and rebalancing |
+| Define topic configurations | Storage; Kafka in 5 minutes |
+| Handle consumer group offsets | Offsets and delivery semantics; CLI essentials |
+| Purpose of the partitioner and how the default works | Producer basics and partitioning |
+| Consumer assign vs subscribe | Consumer groups and rebalancing |
+| The Apache Kafka resource hierarchy | Inside a request |
+| The lifecycle of a request | Inside a request |
+
+**Application development**
+| Outline item | Lessons |
+|---|---|
+| Producer configurations | Producer basics; Producer reliability; Producer throughput |
+| Serialization and deserialization | Producer basics; Schema Registry |
+| Describe transactions | Transactions and exactly-once |
+| Configure consumer groups | Consumer groups; Consumer liveness and tuning |
+| Design keys for partition strategies; data partitioning requirements | Designing keys, partitions, headers and topic changes |
+| Design headers | Designing keys, partitions, headers and topic changes |
+| Consume messages | Consumer groups; Offsets |
+| Common data formats | Schema Registry; Schema evolution; Connect converters |
+| Apply error handling | Producer reliability; Debugging; Streams error handling; Connect converters, SMTs and errors |
+| Best practices for modifying topics | Designing keys, partitions, headers and topic changes; Storage; Admin API |
+
+**Kafka Streams**
+| Outline item | Lessons |
+|---|---|
+| Streams vs consumers and producers | Streams concepts |
+| Stateful and stateless processing | Stateful processing and windows |
+| Exactly-once for Kafka Streams | Streams concepts; Transactions |
+| Streams vs tables | Streams concepts |
+| DSL vs Processor API | Streams concepts; Streams error handling and the Processor API |
+
+**Kafka Connect**
+| Outline item | Lessons |
+|---|---|
+| Create and configure connectors; source and sink properties | Connect architecture; Running Connect through REST |
+| Worker properties | Connect architecture |
+| Connector scalability | Connect architecture; Scaling and deployment |
+| Connect offsets | Connect architecture |
+| Single Message Transforms | Converters, SMTs and error handling |
+| The Connect REST interface | Running Connect through REST |
+
+**Application testing**
+| Outline item | Lessons |
+|---|---|
+| Common testing tools | Testing Kafka applications |
+| CLI tools | CLI essentials; Admin API |
+| Horizontal and vertical scaling | Scaling and deployment |
+| Common deployment frameworks | Scaling and deployment |
+
+**Observability**
+| Outline item | Lessons |
+|---|---|
+| Understand lag | Metrics that matter; Debugging |
+| Performance metrics | Metrics that matter; Inside a request |
+| Configure logging / log4j | Logging and alerts |
+| Common errors | Debugging; Logging and alerts |
+| Configure alerts | Logging and alerts |
+
 ## Sources and credits
 
 - **Apache Kafka documentation** (https://kafka.apache.org/documentation/) and **Confluent documentation** (https://docs.confluent.io/) are the reference for every fact here.

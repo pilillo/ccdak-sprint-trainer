@@ -7,6 +7,17 @@
 ## A library, not a cluster
 Kafka Streams is a **Java library** inside your app. There's no separate processing cluster to run. To scale, start more instances with the same **`application.id`**. That ID is also the consumer group ID and the prefix of internal topics (`<application.id>-…-repartition`, `…-changelog`).
 
+## Streams vs a plain consumer and producer
+| | Consumer + producer | Kafka Streams |
+|---|---|---|
+| Good for | Simple read, act, write | Transformations, joins, windows, aggregations |
+| State | You build and recover it yourself | Local stores, backed by changelog topics and restored for you |
+| Exactly-once | Transactions + `sendOffsetsToTransaction` by hand | `processing.guarantee=exactly_once_v2` |
+| Scaling and failover | Consumer group rebalancing | The same, plus tasks and state migration |
+| Time | Your own logic | Event time, windows, grace periods built in |
+
+Both run inside your app. Streams is built on the same consumer and producer clients.
+
 ## Building a topology
 The **DSL** gives high-level operations. The **Processor API** gives you control of each record and state store, and you can mix the two.
 
