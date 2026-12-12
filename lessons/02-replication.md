@@ -15,7 +15,7 @@ The **high watermark** is the last offset that every ISR member has. Consumers c
 ## Durability: acks + min.insync.replicas
 With `acks=all`, the leader acknowledges a write only when **every current ISR member** has it. `min.insync.replicas` sets the smallest ISR allowed. If the ISR is smaller, `acks=all` writes fail with `NotEnoughReplicasException`.
 
-The standard recipe is **RF=3, min.insync.replicas=2, acks=all**. One broker can be down and writes still succeed, and every acknowledged write exists on at least 2 brokers.
+The **default** is `min.insync.replicas=1`, which doesn't protect you: an acknowledged write may exist on the leader alone. The **recommended** production setup, which you configure yourself, is **RF=3, min.insync.replicas=2, acks=all**. One broker can be down and writes still succeed, and every acknowledged write exists on at least 2 brokers.
 
 ## Leader election
 When a leader fails, a new leader is chosen **from the ISR**. If no ISR member is alive, the partition goes offline, unless `unclean.leader.election.enable=true`. That lets an out-of-sync replica become leader: the partition comes back, but you lose data.
@@ -23,8 +23,8 @@ When a leader fails, a new leader is chosen **from the ISR**. If no ISR member i
 ## Configs to know
 | Setting | Default | What it does |
 |---|---|---|
-| `default.replication.factor` | 1 | RF for auto-created topics |
-| `min.insync.replicas` | 1 | Smallest ISR for `acks=all` writes |
+| `default.replication.factor` | 1 | RF when none is given (production: set 3) |
+| `min.insync.replicas` | 1 | Smallest ISR for `acks=all` writes (production: set 2) |
 | `replica.lag.time.max.ms` | 30000 | Lag before a follower leaves the ISR |
 | `unclean.leader.election.enable` | false | Allow out-of-sync leaders (risk of data loss) |
 | `auto.leader.rebalance.enable` | true | Move leadership back to the preferred replica |
@@ -37,5 +37,5 @@ When a leader fails, a new leader is chosen **from the ISR**. If no ISR member i
 
 ## Recap
 - Leader serves the traffic; followers copy it; the ISR is who is caught up.
-- `acks=all` + `min.insync.replicas=2` + RF 3 = durable writes that survive one broker failure.
+- Recommended, not default: `acks=all` + `min.insync.replicas=2` + RF 3 = durable writes that survive one broker failure. The defaults for `min.insync.replicas` and RF are both 1.
 - Unclean election means availability over durability.

@@ -21,8 +21,8 @@ Consumers with the same `group.id` share the partitions of a topic between them.
 ## Configs to know
 | Setting | Default | What it does |
 |---|---|---|
-| `num.partitions` | 1 | Partitions for auto-created topics |
-| `default.replication.factor` | 1 | Replicas for auto-created topics |
+| `num.partitions` | 1 | Partitions when none is given (including auto-created topics) |
+| `default.replication.factor` | 1 | Replicas when none is given (production: set 3) |
 | `auto.create.topics.enable` | true | Create a topic on first use (usually off in production) |
 | `retention.ms` | 604800000 (7 days) | How long records are kept |
 
