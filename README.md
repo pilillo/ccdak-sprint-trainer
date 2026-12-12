@@ -55,9 +55,22 @@ python3 -m http.server
 # then open http://localhost:8000
 ```
 
+## Defaults are checked against the docs
+
+Every config default the trainer states (lesson tables, lesson text, question explanations, cheat sheets) is checked against the official documentation:
+
+- `tools/fetch_defaults.py` downloads the config reference pages from the **Confluent Platform docs** (the primary source, since CCDAK is Confluent's exam) and the **Apache Kafka docs**, and saves every default to `data/confluent-config-defaults.json` and `data/kafka-config-defaults.json`.
+- `tools/check_defaults.py` compares the trainer with those files, using Confluent's value first and Apache Kafka's only for settings Confluent doesn't document. It fails on any mismatch.
+- A GitHub Action runs the check on every push, and downloads the docs again every Monday. It fails if a default changed upstream.
+
+```sh
+python3 tools/fetch_defaults.py   # refresh data/ from the docs
+python3 tools/check_defaults.py   # add -v to see every comparison
+```
+
 ## Contributing
 
-Found a wrong answer, an outdated fact or a confusing explanation? Open an issue or a pull request. Lessons are Markdown files in `lessons/`, listed in order in `lessons/index.json`. The questions are in the `RAW` array in `index.html`. Each one is written as `[topic, question, [correct, wrong, wrong, wrong], explanation]`, and the options are shuffled when shown. For a choose-two question, list both correct options first and add `2` as a fifth field. Put code between triple backticks inside the question text. Keep the correct option about as long as the wrong ones.
+Found a wrong answer, an outdated fact or a confusing explanation? Open an issue or a pull request. Lessons are Markdown files in `lessons/`, listed in order in `lessons/index.json`. The questions are in the `RAW` array in `index.html`. Each one is written as `[topic, question, [correct, wrong, wrong, wrong], explanation]`, and the options are shuffled when shown. For a choose-two question, list both correct options first and add `2` as a fifth field. Put code between triple backticks inside the question text. Keep the correct option about as long as the wrong ones. If you state a default, run `python3 tools/check_defaults.py` before you commit.
 
 ## Disclaimer
 

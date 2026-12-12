@@ -1,0 +1,3987 @@
+{
+ "kafka_version": "4.4.0",
+ "fetched": "2026-12-12",
+ "sources": {
+  "broker": "https://kafka.apache.org/44/generated/kafka_config.html",
+  "topic": "https://kafka.apache.org/44/generated/topic_config.html",
+  "producer": "https://kafka.apache.org/44/generated/producer_config.html",
+  "consumer": "https://kafka.apache.org/44/generated/consumer_config.html",
+  "admin": "https://kafka.apache.org/44/generated/admin_client_config.html",
+  "connect_worker": "https://kafka.apache.org/44/generated/connect_config.html",
+  "connect_source": "https://kafka.apache.org/44/generated/source_connector_config.html",
+  "connect_sink": "https://kafka.apache.org/44/generated/sink_connector_config.html",
+  "streams": "https://kafka.apache.org/44/generated/streams_config.html"
+ },
+ "configs": {
+  "broker": {
+   "add.partitions.to.txn.retry.backoff.max.ms": {
+    "default": "100",
+    "type": "int"
+   },
+   "add.partitions.to.txn.retry.backoff.ms": {
+    "default": "20",
+    "type": "int"
+   },
+   "advertised.listeners": {
+    "default": "null",
+    "type": "list"
+   },
+   "alter.config.policy.class.name": {
+    "default": "null",
+    "type": "class"
+   },
+   "alter.log.dirs.replication.quota.window.num": {
+    "default": "11",
+    "type": "int"
+   },
+   "alter.log.dirs.replication.quota.window.size.seconds": {
+    "default": "1",
+    "type": "int"
+   },
+   "authorizer.class.name": {
+    "default": "",
+    "type": "string"
+   },
+   "auto.create.topics.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "auto.leader.rebalance.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "background.threads": {
+    "default": "10",
+    "type": "int"
+   },
+   "broker.heartbeat.interval.ms": {
+    "default": "2000 (2 seconds)",
+    "type": "int"
+   },
+   "broker.id": {
+    "default": "-1",
+    "type": "int"
+   },
+   "broker.rack": {
+    "default": "null",
+    "type": "string"
+   },
+   "broker.session.timeout.ms": {
+    "default": "9000 (9 seconds)",
+    "type": "int"
+   },
+   "client.quota.callback.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "compression.gzip.level": {
+    "default": "-1",
+    "type": "int"
+   },
+   "compression.lz4.level": {
+    "default": "9",
+    "type": "int"
+   },
+   "compression.type": {
+    "default": "producer",
+    "type": "string"
+   },
+   "compression.zstd.level": {
+    "default": "3",
+    "type": "int"
+   },
+   "config.providers": {
+    "default": "",
+    "type": "list"
+   },
+   "connection.failed.authentication.delay.ms": {
+    "default": "100",
+    "type": "int"
+   },
+   "connections.max.idle.ms": {
+    "default": "600000 (10 minutes)",
+    "type": "long"
+   },
+   "connections.max.reauth.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "controlled.shutdown.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "controller.listener.names": {
+    "default": "",
+    "type": "list"
+   },
+   "controller.quorum.append.linger.ms": {
+    "default": "25",
+    "type": "int"
+   },
+   "controller.quorum.auto.join.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "controller.quorum.bootstrap.servers": {
+    "default": "",
+    "type": "list"
+   },
+   "controller.quorum.election.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "int"
+   },
+   "controller.quorum.election.timeout.ms": {
+    "default": "1000 (1 second)",
+    "type": "int"
+   },
+   "controller.quorum.fetch.max.bytes": {
+    "default": "1048576 (1 mebibyte)",
+    "type": "int"
+   },
+   "controller.quorum.fetch.snapshot.max.bytes": {
+    "default": "1048576 (1 mebibyte)",
+    "type": "int"
+   },
+   "controller.quorum.fetch.timeout.ms": {
+    "default": "2000 (2 seconds)",
+    "type": "int"
+   },
+   "controller.quorum.request.timeout.ms": {
+    "default": "2000 (2 seconds)",
+    "type": "int"
+   },
+   "controller.quorum.retry.backoff.ms": {
+    "default": "20",
+    "type": "int"
+   },
+   "controller.quorum.voters": {
+    "default": "",
+    "type": "list"
+   },
+   "controller.quota.window.num": {
+    "default": "11",
+    "type": "int"
+   },
+   "controller.quota.window.size.seconds": {
+    "default": "1",
+    "type": "int"
+   },
+   "controller.socket.timeout.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "int"
+   },
+   "cordoned.log.dirs": {
+    "default": "",
+    "type": "list"
+   },
+   "create.topic.policy.class.name": {
+    "default": "null",
+    "type": "class"
+   },
+   "default.replication.factor": {
+    "default": "1",
+    "type": "int"
+   },
+   "delegation.token.expiry.check.interval.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "delegation.token.expiry.time.ms": {
+    "default": "86400000 (1 day)",
+    "type": "long"
+   },
+   "delegation.token.max.lifetime.ms": {
+    "default": "604800000 (7 days)",
+    "type": "long"
+   },
+   "delegation.token.secret.key": {
+    "default": "null",
+    "type": "password"
+   },
+   "delete.records.purgatory.purge.interval.requests": {
+    "default": "1",
+    "type": "int"
+   },
+   "delete.topic.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "early.start.listeners": {
+    "default": "null",
+    "type": "list"
+   },
+   "errors.deadletterqueue.auto.create.topics.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "errors.deadletterqueue.topic.name.prefix": {
+    "default": "dlq.",
+    "type": "string"
+   },
+   "fetch.max.bytes": {
+    "default": "57671680 (55 mebibytes)",
+    "type": "int"
+   },
+   "fetch.purgatory.purge.interval.requests": {
+    "default": "1000",
+    "type": "int"
+   },
+   "follower.fetch.last.tiered.offset.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "follower.replication.throttled.rate": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "group.consumer.assignment.interval.ms": {
+    "default": "1000 (1 second)",
+    "type": "int"
+   },
+   "group.consumer.assignors": {
+    "default": "uniform,range",
+    "type": "list"
+   },
+   "group.consumer.heartbeat.interval.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "group.consumer.max.assignment.interval.ms": {
+    "default": "15000 (15 seconds)",
+    "type": "int"
+   },
+   "group.consumer.max.heartbeat.interval.ms": {
+    "default": "15000 (15 seconds)",
+    "type": "int"
+   },
+   "group.consumer.max.session.timeout.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "group.consumer.max.size": {
+    "default": "2147483647",
+    "type": "int"
+   },
+   "group.consumer.migration.policy": {
+    "default": "bidirectional",
+    "type": "string"
+   },
+   "group.consumer.min.assignment.interval.ms": {
+    "default": "0",
+    "type": "int"
+   },
+   "group.consumer.min.heartbeat.interval.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "group.consumer.min.session.timeout.ms": {
+    "default": "45000 (45 seconds)",
+    "type": "int"
+   },
+   "group.consumer.session.timeout.ms": {
+    "default": "45000 (45 seconds)",
+    "type": "int"
+   },
+   "group.coordinator.append.linger.ms": {
+    "default": "-1",
+    "type": "int"
+   },
+   "group.coordinator.background.threads": {
+    "default": "2",
+    "type": "int"
+   },
+   "group.coordinator.cached.buffer.max.bytes": {
+    "default": "1048588",
+    "type": "int"
+   },
+   "group.coordinator.rebalance.protocols": {
+    "default": "classic,consumer,streams",
+    "type": "list"
+   },
+   "group.coordinator.threads": {
+    "default": "4",
+    "type": "int"
+   },
+   "group.initial.rebalance.delay.ms": {
+    "default": "3000 (3 seconds)",
+    "type": "int"
+   },
+   "group.max.session.timeout.ms": {
+    "default": "1800000 (30 minutes)",
+    "type": "int"
+   },
+   "group.max.size": {
+    "default": "2147483647",
+    "type": "int"
+   },
+   "group.min.session.timeout.ms": {
+    "default": "6000 (6 seconds)",
+    "type": "int"
+   },
+   "group.share.assignment.interval.ms": {
+    "default": "1000 (1 second)",
+    "type": "int"
+   },
+   "group.share.assignors": {
+    "default": "simple",
+    "type": "list"
+   },
+   "group.share.delivery.count.limit": {
+    "default": "5",
+    "type": "int"
+   },
+   "group.share.heartbeat.interval.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "group.share.max.assignment.interval.ms": {
+    "default": "15000 (15 seconds)",
+    "type": "int"
+   },
+   "group.share.max.delivery.count.limit": {
+    "default": "10",
+    "type": "int"
+   },
+   "group.share.max.heartbeat.interval.ms": {
+    "default": "15000 (15 seconds)",
+    "type": "int"
+   },
+   "group.share.max.partition.max.record.locks": {
+    "default": "4000",
+    "type": "int"
+   },
+   "group.share.max.record.lock.duration.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "group.share.max.session.timeout.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "group.share.max.share.sessions": {
+    "default": "2000",
+    "type": "int"
+   },
+   "group.share.max.size": {
+    "default": "200",
+    "type": "int"
+   },
+   "group.share.min.assignment.interval.ms": {
+    "default": "0",
+    "type": "int"
+   },
+   "group.share.min.delivery.count.limit": {
+    "default": "2",
+    "type": "int"
+   },
+   "group.share.min.heartbeat.interval.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "group.share.min.partition.max.record.locks": {
+    "default": "100",
+    "type": "int"
+   },
+   "group.share.min.record.lock.duration.ms": {
+    "default": "15000 (15 seconds)",
+    "type": "int"
+   },
+   "group.share.min.session.timeout.ms": {
+    "default": "45000 (45 seconds)",
+    "type": "int"
+   },
+   "group.share.partition.max.record.locks": {
+    "default": "2000",
+    "type": "int"
+   },
+   "group.share.record.lock.duration.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "int"
+   },
+   "group.share.session.timeout.ms": {
+    "default": "45000 (45 seconds)",
+    "type": "int"
+   },
+   "group.streams.assignment.interval.ms": {
+    "default": "1000 (1 second)",
+    "type": "int"
+   },
+   "group.streams.assignors": {
+    "default": "sticky",
+    "type": "list"
+   },
+   "group.streams.heartbeat.interval.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "group.streams.initial.rebalance.delay.ms": {
+    "default": "3000 (3 seconds)",
+    "type": "int"
+   },
+   "group.streams.max.assignment.interval.ms": {
+    "default": "15000 (15 seconds)",
+    "type": "int"
+   },
+   "group.streams.max.heartbeat.interval.ms": {
+    "default": "15000 (15 seconds)",
+    "type": "int"
+   },
+   "group.streams.max.session.timeout.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "group.streams.max.size": {
+    "default": "2147483647",
+    "type": "int"
+   },
+   "group.streams.max.standby.replicas": {
+    "default": "2",
+    "type": "int"
+   },
+   "group.streams.min.assignment.interval.ms": {
+    "default": "0",
+    "type": "int"
+   },
+   "group.streams.min.heartbeat.interval.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "group.streams.min.session.timeout.ms": {
+    "default": "45000 (45 seconds)",
+    "type": "int"
+   },
+   "group.streams.num.standby.replicas": {
+    "default": "0",
+    "type": "int"
+   },
+   "group.streams.rack.aware.assignment.tags": {
+    "default": "",
+    "type": "list"
+   },
+   "group.streams.session.timeout.ms": {
+    "default": "45000 (45 seconds)",
+    "type": "int"
+   },
+   "group.streams.topology.description.plugin.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "initial.broker.registration.timeout.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "inter.broker.listener.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "kafka.metrics.polling.interval.secs": {
+    "default": "10",
+    "type": "int"
+   },
+   "kafka.metrics.reporters": {
+    "default": "",
+    "type": "list"
+   },
+   "leader.imbalance.check.interval.seconds": {
+    "default": "300",
+    "type": "long"
+   },
+   "leader.replication.throttled.rate": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "listener.security.protocol.map": {
+    "default": "SASL_SSL:SASL_SSL,PLAINTEXT:PLAINTEXT,SSL:SSL,SASL_PLAINTEXT:SASL_PLAINTEXT",
+    "type": "string"
+   },
+   "listeners": {
+    "default": "PLAINTEXT://:9092",
+    "type": "list"
+   },
+   "log.cleaner.backoff.ms": {
+    "default": "15000 (15 seconds)",
+    "type": "long"
+   },
+   "log.cleaner.dedupe.buffer.size": {
+    "default": "134217728",
+    "type": "long"
+   },
+   "log.cleaner.delete.retention.ms": {
+    "default": "86400000 (1 day)",
+    "type": "long"
+   },
+   "log.cleaner.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "log.cleaner.io.buffer.load.factor": {
+    "default": "0.9",
+    "type": "double"
+   },
+   "log.cleaner.io.buffer.size": {
+    "default": "524288",
+    "type": "int"
+   },
+   "log.cleaner.io.max.bytes.per.second": {
+    "default": "1.7976931348623157E308",
+    "type": "double"
+   },
+   "log.cleaner.max.compaction.lag.ms": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "log.cleaner.min.cleanable.ratio": {
+    "default": "0.5",
+    "type": "double"
+   },
+   "log.cleaner.min.compaction.lag.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "log.cleaner.threads": {
+    "default": "1",
+    "type": "int"
+   },
+   "log.cleanup.policy": {
+    "default": "delete",
+    "type": "list"
+   },
+   "log.dir": {
+    "default": "/tmp/kafka-logs",
+    "type": "list"
+   },
+   "log.dir.failure.timeout.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "log.dirs": {
+    "default": "null",
+    "type": "list"
+   },
+   "log.flush.interval.messages": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "log.flush.interval.ms": {
+    "default": "null",
+    "type": "long"
+   },
+   "log.flush.offset.checkpoint.interval.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "log.flush.scheduler.interval.ms": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "log.flush.start.offset.checkpoint.interval.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "log.index.interval.bytes": {
+    "default": "4096 (4 kibibytes)",
+    "type": "int"
+   },
+   "log.index.size.max.bytes": {
+    "default": "10485760 (10 mebibytes)",
+    "type": "int"
+   },
+   "log.local.retention.bytes": {
+    "default": "-2",
+    "type": "long"
+   },
+   "log.local.retention.ms": {
+    "default": "-2",
+    "type": "long"
+   },
+   "log.message.timestamp.after.max.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "log.message.timestamp.before.max.ms": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "log.message.timestamp.type": {
+    "default": "CreateTime",
+    "type": "string"
+   },
+   "log.preallocate": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "log.remote.copy.lag.bytes": {
+    "default": "-1",
+    "type": "long"
+   },
+   "log.remote.copy.lag.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "log.retention.bytes": {
+    "default": "-1",
+    "type": "long"
+   },
+   "log.retention.check.interval.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "log.retention.hours": {
+    "default": "168",
+    "type": "int"
+   },
+   "log.retention.minutes": {
+    "default": "null",
+    "type": "int"
+   },
+   "log.retention.ms": {
+    "default": "null",
+    "type": "long"
+   },
+   "log.roll.hours": {
+    "default": "168",
+    "type": "int"
+   },
+   "log.roll.jitter.hours": {
+    "default": "0",
+    "type": "int"
+   },
+   "log.roll.jitter.ms": {
+    "default": "null",
+    "type": "long"
+   },
+   "log.roll.ms": {
+    "default": "null",
+    "type": "long"
+   },
+   "log.segment.bytes": {
+    "default": "1073741824 (1 gibibyte)",
+    "type": "int"
+   },
+   "log.segment.delete.delay.ms": {
+    "default": "60000 (1 minute)",
+    "type": "long"
+   },
+   "max.connection.creation.rate": {
+    "default": "2147483647",
+    "type": "int"
+   },
+   "max.connections": {
+    "default": "2147483647",
+    "type": "int"
+   },
+   "max.connections.per.ip": {
+    "default": "2147483647",
+    "type": "int"
+   },
+   "max.connections.per.ip.overrides": {
+    "default": "",
+    "type": "string"
+   },
+   "max.decompressed.message.bytes": {
+    "default": "2147483639",
+    "type": "int"
+   },
+   "max.incremental.fetch.session.cache.slots": {
+    "default": "1000",
+    "type": "int"
+   },
+   "max.request.partition.size.limit": {
+    "default": "2000",
+    "type": "int"
+   },
+   "message.max.bytes": {
+    "default": "1048588",
+    "type": "int"
+   },
+   "metadata.log.dir": {
+    "default": "null",
+    "type": "string"
+   },
+   "metadata.log.max.record.bytes.between.snapshots": {
+    "default": "20971520",
+    "type": "long"
+   },
+   "metadata.log.max.snapshot.interval.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "metadata.log.segment.bytes": {
+    "default": "1073741824 (1 gibibyte)",
+    "type": "int"
+   },
+   "metadata.log.segment.ms": {
+    "default": "604800000 (7 days)",
+    "type": "long"
+   },
+   "metadata.max.idle.interval.ms": {
+    "default": "500",
+    "type": "int"
+   },
+   "metadata.max.retention.bytes": {
+    "default": "104857600 (100 mebibytes)",
+    "type": "long"
+   },
+   "metadata.max.retention.ms": {
+    "default": "604800000 (7 days)",
+    "type": "long"
+   },
+   "metric.reporters": {
+    "default": "org.apache.kafka.common.metrics.JmxReporter",
+    "type": "list"
+   },
+   "metrics.num.samples": {
+    "default": "2",
+    "type": "int"
+   },
+   "metrics.recording.level": {
+    "default": "INFO",
+    "type": "string"
+   },
+   "metrics.sample.window.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "min.insync.replicas": {
+    "default": "1",
+    "type": "int"
+   },
+   "node.id": {
+    "default": "",
+    "type": "int"
+   },
+   "num.io.threads": {
+    "default": "8",
+    "type": "int"
+   },
+   "num.network.threads": {
+    "default": "3",
+    "type": "int"
+   },
+   "num.partitions": {
+    "default": "1",
+    "type": "int"
+   },
+   "num.recovery.threads.per.data.dir": {
+    "default": "2",
+    "type": "int"
+   },
+   "num.replica.alter.log.dirs.threads": {
+    "default": "null",
+    "type": "int"
+   },
+   "num.replica.fetchers": {
+    "default": "1",
+    "type": "int"
+   },
+   "offset.metadata.max.bytes": {
+    "default": "4096 (4 kibibytes)",
+    "type": "int"
+   },
+   "offsets.commit.timeout.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "offsets.load.buffer.size": {
+    "default": "5242880",
+    "type": "int"
+   },
+   "offsets.retention.check.interval.ms": {
+    "default": "600000 (10 minutes)",
+    "type": "long"
+   },
+   "offsets.retention.minutes": {
+    "default": "10080",
+    "type": "int"
+   },
+   "offsets.topic.compression.codec": {
+    "default": "0",
+    "type": "int"
+   },
+   "offsets.topic.num.partitions": {
+    "default": "50",
+    "type": "int"
+   },
+   "offsets.topic.replication.factor": {
+    "default": "3",
+    "type": "short"
+   },
+   "offsets.topic.segment.bytes": {
+    "default": "104857600 (100 mebibytes)",
+    "type": "int"
+   },
+   "principal.builder.class": {
+    "default": "org.apache.kafka.common.security.authenticator.DefaultKafkaPrincipalBuilder",
+    "type": "class"
+   },
+   "process.roles": {
+    "default": "",
+    "type": "list"
+   },
+   "producer.id.expiration.ms": {
+    "default": "86400000 (1 day)",
+    "type": "int"
+   },
+   "producer.purgatory.purge.interval.requests": {
+    "default": "1000",
+    "type": "int"
+   },
+   "queued.max.request.bytes": {
+    "default": "-1",
+    "type": "long"
+   },
+   "queued.max.requests": {
+    "default": "500",
+    "type": "int"
+   },
+   "quota.window.num": {
+    "default": "11",
+    "type": "int"
+   },
+   "quota.window.size.seconds": {
+    "default": "1",
+    "type": "int"
+   },
+   "remote.fetch.max.wait.ms": {
+    "default": "500",
+    "type": "int"
+   },
+   "remote.list.offsets.request.timeout.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "remote.log.index.file.cache.total.size.bytes": {
+    "default": "1073741824 (1 gibibyte)",
+    "type": "long"
+   },
+   "remote.log.manager.copier.thread.pool.size": {
+    "default": "10",
+    "type": "int"
+   },
+   "remote.log.manager.copy.max.bytes.per.second": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "remote.log.manager.copy.quota.window.num": {
+    "default": "11",
+    "type": "int"
+   },
+   "remote.log.manager.copy.quota.window.size.seconds": {
+    "default": "1",
+    "type": "int"
+   },
+   "remote.log.manager.expiration.thread.pool.size": {
+    "default": "10",
+    "type": "int"
+   },
+   "remote.log.manager.fetch.max.bytes.per.second": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "remote.log.manager.fetch.quota.window.num": {
+    "default": "11",
+    "type": "int"
+   },
+   "remote.log.manager.fetch.quota.window.size.seconds": {
+    "default": "1",
+    "type": "int"
+   },
+   "remote.log.manager.follower.thread.pool.size": {
+    "default": "2",
+    "type": "int"
+   },
+   "remote.log.manager.task.interval.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "remote.log.manager.thread.pool.size": {
+    "default": "2",
+    "type": "int"
+   },
+   "remote.log.metadata.custom.metadata.max.bytes": {
+    "default": "128",
+    "type": "int"
+   },
+   "remote.log.metadata.manager.class.name": {
+    "default": "org.apache.kafka.server.log.remote.metadata.storage.TopicBasedRemoteLogMetadataManager",
+    "type": "string"
+   },
+   "remote.log.metadata.manager.class.path": {
+    "default": "null",
+    "type": "string"
+   },
+   "remote.log.metadata.manager.impl.prefix": {
+    "default": "rlmm.config.",
+    "type": "string"
+   },
+   "remote.log.metadata.manager.listener.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "remote.log.reader.max.pending.tasks": {
+    "default": "100",
+    "type": "int"
+   },
+   "remote.log.reader.threads": {
+    "default": "10",
+    "type": "int"
+   },
+   "remote.log.storage.manager.class.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "remote.log.storage.manager.class.path": {
+    "default": "null",
+    "type": "string"
+   },
+   "remote.log.storage.manager.impl.prefix": {
+    "default": "rsm.config.",
+    "type": "string"
+   },
+   "remote.log.storage.system.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "replica.alter.log.dirs.io.max.bytes.per.second": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "replica.fetch.backoff.ms": {
+    "default": "1000 (1 second)",
+    "type": "int"
+   },
+   "replica.fetch.max.bytes": {
+    "default": "1048576 (1 mebibyte)",
+    "type": "int"
+   },
+   "replica.fetch.min.bytes": {
+    "default": "1",
+    "type": "int"
+   },
+   "replica.fetch.response.max.bytes": {
+    "default": "10485760 (10 mebibytes)",
+    "type": "int"
+   },
+   "replica.fetch.wait.max.ms": {
+    "default": "500",
+    "type": "int"
+   },
+   "replica.high.watermark.checkpoint.interval.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "long"
+   },
+   "replica.lag.time.max.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "replica.selector.class": {
+    "default": "null",
+    "type": "string"
+   },
+   "replica.socket.receive.buffer.bytes": {
+    "default": "65536 (64 kibibytes)",
+    "type": "int"
+   },
+   "replica.socket.timeout.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "int"
+   },
+   "replication.quota.window.num": {
+    "default": "11",
+    "type": "int"
+   },
+   "replication.quota.window.size.seconds": {
+    "default": "1",
+    "type": "int"
+   },
+   "request.timeout.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "int"
+   },
+   "sasl.client.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.enabled.mechanisms": {
+    "default": "GSSAPI",
+    "type": "list"
+   },
+   "sasl.jaas.config": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.kerberos.kinit.cmd": {
+    "default": "/usr/bin/kinit",
+    "type": "string"
+   },
+   "sasl.kerberos.min.time.before.relogin": {
+    "default": "60000",
+    "type": "long"
+   },
+   "sasl.kerberos.principal.to.local.rules": {
+    "default": "DEFAULT",
+    "type": "list"
+   },
+   "sasl.kerberos.service.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.kerberos.ticket.renew.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.kerberos.ticket.renew.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.connect.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.read.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.refresh.buffer.seconds": {
+    "default": "300",
+    "type": "short"
+   },
+   "sasl.login.refresh.min.period.seconds": {
+    "default": "60",
+    "type": "short"
+   },
+   "sasl.login.refresh.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.refresh.window.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.login.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.login.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.mechanism.controller.protocol": {
+    "default": "GSSAPI",
+    "type": "string"
+   },
+   "sasl.mechanism.inter.broker.protocol": {
+    "default": "GSSAPI",
+    "type": "string"
+   },
+   "sasl.oauthbearer.allow.unverified.audience": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.allow.unverified.issuer": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.algorithm": {
+    "default": "RS256",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.aud": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.exp.seconds": {
+    "default": "300",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.iss": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.jti.include": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.claim.nbf.seconds": {
+    "default": "60",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.sub": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.passphrase": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.assertion.template.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.id": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.secret": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.clock.skew.seconds": {
+    "default": "30",
+    "type": "int"
+   },
+   "sasl.oauthbearer.expected.audience": {
+    "default": "",
+    "type": "list"
+   },
+   "sasl.oauthbearer.expected.issuer": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.jwks.endpoint.refresh.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.jwt.retriever.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever",
+    "type": "class"
+   },
+   "sasl.oauthbearer.jwt.validator.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator",
+    "type": "class"
+   },
+   "sasl.oauthbearer.scope": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.scope.claim.name": {
+    "default": "scope",
+    "type": "string"
+   },
+   "sasl.oauthbearer.sub.claim.name": {
+    "default": "sub",
+    "type": "string"
+   },
+   "sasl.oauthbearer.token.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.server.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.server.max.receive.size": {
+    "default": "524288",
+    "type": "int"
+   },
+   "security.inter.broker.protocol": {
+    "default": "PLAINTEXT",
+    "type": "string"
+   },
+   "security.providers": {
+    "default": "null",
+    "type": "string"
+   },
+   "share.coordinator.append.linger.ms": {
+    "default": "-1",
+    "type": "int"
+   },
+   "share.coordinator.cached.buffer.max.bytes": {
+    "default": "1048588",
+    "type": "int"
+   },
+   "share.coordinator.load.buffer.size": {
+    "default": "5242880",
+    "type": "int"
+   },
+   "share.coordinator.snapshot.update.records.per.snapshot": {
+    "default": "500",
+    "type": "int"
+   },
+   "share.coordinator.state.topic.compression.codec": {
+    "default": "0",
+    "type": "int"
+   },
+   "share.coordinator.state.topic.min.isr": {
+    "default": "2",
+    "type": "short"
+   },
+   "share.coordinator.state.topic.num.partitions": {
+    "default": "50",
+    "type": "int"
+   },
+   "share.coordinator.state.topic.replication.factor": {
+    "default": "3",
+    "type": "short"
+   },
+   "share.coordinator.state.topic.segment.bytes": {
+    "default": "104857600 (100 mebibytes)",
+    "type": "int"
+   },
+   "share.coordinator.threads": {
+    "default": "1",
+    "type": "int"
+   },
+   "share.coordinator.write.timeout.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "share.fetch.purgatory.purge.interval.requests": {
+    "default": "1000",
+    "type": "int"
+   },
+   "socket.connection.setup.timeout.max.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "socket.connection.setup.timeout.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "socket.listen.backlog.size": {
+    "default": "50",
+    "type": "int"
+   },
+   "socket.receive.buffer.bytes": {
+    "default": "102400 (100 kibibytes)",
+    "type": "int"
+   },
+   "socket.request.max.bytes": {
+    "default": "104857600 (100 mebibytes)",
+    "type": "int"
+   },
+   "socket.send.buffer.bytes": {
+    "default": "102400 (100 kibibytes)",
+    "type": "int"
+   },
+   "ssl.allow.dn.changes": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "ssl.allow.san.changes": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "ssl.cipher.suites": {
+    "default": "",
+    "type": "list"
+   },
+   "ssl.client.auth": {
+    "default": "none",
+    "type": "string"
+   },
+   "ssl.enabled.protocols": {
+    "default": "TLSv1.2,TLSv1.3",
+    "type": "list"
+   },
+   "ssl.endpoint.identification.algorithm": {
+    "default": "https",
+    "type": "string"
+   },
+   "ssl.engine.factory.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "ssl.key.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keymanager.algorithm": {
+    "default": "SunX509",
+    "type": "string"
+   },
+   "ssl.keystore.certificate.chain": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.key": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.keystore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "ssl.principal.mapping.rules": {
+    "default": "DEFAULT",
+    "type": "string"
+   },
+   "ssl.protocol": {
+    "default": "TLSv1.3",
+    "type": "string"
+   },
+   "ssl.provider": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.secure.random.implementation": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.trustmanager.algorithm": {
+    "default": "PKIX",
+    "type": "string"
+   },
+   "ssl.truststore.certificates": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.truststore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "telemetry.max.bytes": {
+    "default": "1048576 (1 mebibyte)",
+    "type": "int"
+   },
+   "transaction.abort.timed.out.transaction.cleanup.interval.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "int"
+   },
+   "transaction.max.timeout.ms": {
+    "default": "900000 (15 minutes)",
+    "type": "int"
+   },
+   "transaction.partition.verification.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "transaction.remove.expired.transaction.cleanup.interval.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "int"
+   },
+   "transaction.state.log.load.buffer.size": {
+    "default": "5242880",
+    "type": "int"
+   },
+   "transaction.state.log.min.isr": {
+    "default": "2",
+    "type": "int"
+   },
+   "transaction.state.log.num.partitions": {
+    "default": "50",
+    "type": "int"
+   },
+   "transaction.state.log.replication.factor": {
+    "default": "3",
+    "type": "short"
+   },
+   "transaction.state.log.segment.bytes": {
+    "default": "104857600 (100 mebibytes)",
+    "type": "int"
+   },
+   "transaction.two.phase.commit.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "transactional.id.expiration.ms": {
+    "default": "604800000 (7 days)",
+    "type": "int"
+   },
+   "unclean.leader.election.enable": {
+    "default": "false",
+    "type": "boolean"
+   }
+  },
+  "topic": {
+   "cleanup.policy": {
+    "default": "delete",
+    "type": "list"
+   },
+   "compression.gzip.level": {
+    "default": "-1",
+    "type": "int"
+   },
+   "compression.lz4.level": {
+    "default": "9",
+    "type": "int"
+   },
+   "compression.type": {
+    "default": "producer",
+    "type": "string"
+   },
+   "compression.zstd.level": {
+    "default": "3",
+    "type": "int"
+   },
+   "delete.retention.ms": {
+    "default": "86400000 (1 day)",
+    "type": "long"
+   },
+   "errors.deadletterqueue.group.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "file.delete.delay.ms": {
+    "default": "60000 (1 minute)",
+    "type": "long"
+   },
+   "flush.messages": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "flush.ms": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "follower.replication.throttled.replicas": {
+    "default": "",
+    "type": "list"
+   },
+   "index.interval.bytes": {
+    "default": "4096 (4 kibibytes)",
+    "type": "int"
+   },
+   "leader.replication.throttled.replicas": {
+    "default": "",
+    "type": "list"
+   },
+   "local.retention.bytes": {
+    "default": "-2",
+    "type": "long"
+   },
+   "local.retention.ms": {
+    "default": "-2",
+    "type": "long"
+   },
+   "max.compaction.lag.ms": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "max.decompressed.message.bytes": {
+    "default": "2147483639",
+    "type": "int"
+   },
+   "max.message.bytes": {
+    "default": "1048588",
+    "type": "int"
+   },
+   "message.timestamp.after.max.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "message.timestamp.before.max.ms": {
+    "default": "9223372036854775807",
+    "type": "long"
+   },
+   "message.timestamp.type": {
+    "default": "CreateTime",
+    "type": "string"
+   },
+   "min.cleanable.dirty.ratio": {
+    "default": "0.5",
+    "type": "double"
+   },
+   "min.compaction.lag.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "min.insync.replicas": {
+    "default": "1",
+    "type": "int"
+   },
+   "preallocate": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "remote.copy.lag.bytes": {
+    "default": "-1",
+    "type": "long"
+   },
+   "remote.copy.lag.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "remote.log.copy.disable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "remote.log.delete.on.disable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "remote.storage.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "retention.bytes": {
+    "default": "-1",
+    "type": "long"
+   },
+   "retention.ms": {
+    "default": "604800000 (7 days)",
+    "type": "long"
+   },
+   "segment.bytes": {
+    "default": "1073741824 (1 gibibyte)",
+    "type": "int"
+   },
+   "segment.index.bytes": {
+    "default": "10485760 (10 mebibytes)",
+    "type": "int"
+   },
+   "segment.jitter.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "segment.ms": {
+    "default": "604800000 (7 days)",
+    "type": "long"
+   },
+   "unclean.leader.election.enable": {
+    "default": "false",
+    "type": "boolean"
+   }
+  },
+  "producer": {
+   "acks": {
+    "default": "all",
+    "type": "string"
+   },
+   "batch.size": {
+    "default": "16384",
+    "type": "int"
+   },
+   "bootstrap.resolve.timeout.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "bootstrap.servers": {
+    "default": "",
+    "type": "list"
+   },
+   "buffer.memory": {
+    "default": "33554432",
+    "type": "long"
+   },
+   "client.dns.lookup": {
+    "default": "use_all_dns_ips",
+    "type": "string"
+   },
+   "client.id": {
+    "default": "",
+    "type": "string"
+   },
+   "client.rack": {
+    "default": "",
+    "type": "string"
+   },
+   "compression.gzip.level": {
+    "default": "-1",
+    "type": "int"
+   },
+   "compression.lz4.level": {
+    "default": "9",
+    "type": "int"
+   },
+   "compression.type": {
+    "default": "none",
+    "type": "string"
+   },
+   "compression.zstd.level": {
+    "default": "3",
+    "type": "int"
+   },
+   "config.providers": {
+    "default": "",
+    "type": "list"
+   },
+   "connections.max.idle.ms": {
+    "default": "540000 (9 minutes)",
+    "type": "long"
+   },
+   "delivery.timeout.ms": {
+    "default": "120000 (2 minutes)",
+    "type": "int"
+   },
+   "enable.idempotence": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "enable.metrics.push": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "interceptor.classes": {
+    "default": "",
+    "type": "list"
+   },
+   "key.serializer": {
+    "default": "",
+    "type": "class"
+   },
+   "linger.ms": {
+    "default": "5",
+    "type": "long"
+   },
+   "max.block.ms": {
+    "default": "60000 (1 minute)",
+    "type": "long"
+   },
+   "max.in.flight.requests.per.connection": {
+    "default": "5",
+    "type": "int"
+   },
+   "max.request.size": {
+    "default": "1048576",
+    "type": "int"
+   },
+   "metadata.cluster.check.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "metadata.max.age.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.max.idle.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.rebootstrap.trigger.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.strategy": {
+    "default": "rebootstrap",
+    "type": "string"
+   },
+   "metric.reporters": {
+    "default": "org.apache.kafka.common.metrics.JmxReporter",
+    "type": "list"
+   },
+   "metrics.num.samples": {
+    "default": "2",
+    "type": "int"
+   },
+   "metrics.recording.level": {
+    "default": "INFO",
+    "type": "string"
+   },
+   "metrics.sample.window.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "partitioner.adaptive.partitioning.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "partitioner.availability.timeout.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "partitioner.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "partitioner.ignore.keys": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "partitioner.rack.aware": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "receive.buffer.bytes": {
+    "default": "32768 (32 kibibytes)",
+    "type": "int"
+   },
+   "reconnect.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "reconnect.backoff.ms": {
+    "default": "50",
+    "type": "long"
+   },
+   "request.timeout.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "int"
+   },
+   "retries": {
+    "default": "2147483647",
+    "type": "int"
+   },
+   "retry.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.client.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.jaas.config": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.kerberos.kinit.cmd": {
+    "default": "/usr/bin/kinit",
+    "type": "string"
+   },
+   "sasl.kerberos.min.time.before.relogin": {
+    "default": "60000",
+    "type": "long"
+   },
+   "sasl.kerberos.service.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.kerberos.ticket.renew.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.kerberos.ticket.renew.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.connect.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.read.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.refresh.buffer.seconds": {
+    "default": "300",
+    "type": "short"
+   },
+   "sasl.login.refresh.min.period.seconds": {
+    "default": "60",
+    "type": "short"
+   },
+   "sasl.login.refresh.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.refresh.window.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.login.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.login.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.mechanism": {
+    "default": "GSSAPI",
+    "type": "string"
+   },
+   "sasl.oauthbearer.allow.unverified.audience": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.allow.unverified.issuer": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.algorithm": {
+    "default": "RS256",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.aud": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.exp.seconds": {
+    "default": "300",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.iss": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.jti.include": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.claim.nbf.seconds": {
+    "default": "60",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.sub": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.passphrase": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.assertion.template.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.id": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.secret": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.clock.skew.seconds": {
+    "default": "30",
+    "type": "int"
+   },
+   "sasl.oauthbearer.expected.audience": {
+    "default": "",
+    "type": "list"
+   },
+   "sasl.oauthbearer.expected.issuer": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.header.urlencode": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.jwks.endpoint.refresh.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.jwt.retriever.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever",
+    "type": "class"
+   },
+   "sasl.oauthbearer.jwt.validator.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator",
+    "type": "class"
+   },
+   "sasl.oauthbearer.scope": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.scope.claim.name": {
+    "default": "scope",
+    "type": "string"
+   },
+   "sasl.oauthbearer.sub.claim.name": {
+    "default": "sub",
+    "type": "string"
+   },
+   "sasl.oauthbearer.token.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "security.protocol": {
+    "default": "PLAINTEXT",
+    "type": "string"
+   },
+   "security.providers": {
+    "default": "null",
+    "type": "string"
+   },
+   "send.buffer.bytes": {
+    "default": "131072 (128 kibibytes)",
+    "type": "int"
+   },
+   "socket.connection.setup.timeout.max.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "socket.connection.setup.timeout.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "ssl.cipher.suites": {
+    "default": "",
+    "type": "list"
+   },
+   "ssl.enabled.protocols": {
+    "default": "TLSv1.2,TLSv1.3",
+    "type": "list"
+   },
+   "ssl.endpoint.identification.algorithm": {
+    "default": "https",
+    "type": "string"
+   },
+   "ssl.engine.factory.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "ssl.key.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keymanager.algorithm": {
+    "default": "SunX509",
+    "type": "string"
+   },
+   "ssl.keystore.certificate.chain": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.key": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.keystore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "ssl.protocol": {
+    "default": "TLSv1.3",
+    "type": "string"
+   },
+   "ssl.provider": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.secure.random.implementation": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.trustmanager.algorithm": {
+    "default": "PKIX",
+    "type": "string"
+   },
+   "ssl.truststore.certificates": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.truststore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "transaction.timeout.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "transaction.two.phase.commit.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "transactional.id": {
+    "default": "null",
+    "type": "string"
+   },
+   "value.serializer": {
+    "default": "",
+    "type": "class"
+   }
+  },
+  "consumer": {
+   "allow.auto.create.topics": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "auto.commit.interval.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "int"
+   },
+   "auto.offset.reset": {
+    "default": "latest",
+    "type": "string"
+   },
+   "bootstrap.resolve.timeout.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "bootstrap.servers": {
+    "default": "",
+    "type": "list"
+   },
+   "check.crcs": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "client.dns.lookup": {
+    "default": "use_all_dns_ips",
+    "type": "string"
+   },
+   "client.id": {
+    "default": "",
+    "type": "string"
+   },
+   "client.rack": {
+    "default": "",
+    "type": "string"
+   },
+   "config.providers": {
+    "default": "",
+    "type": "list"
+   },
+   "connections.max.idle.ms": {
+    "default": "540000 (9 minutes)",
+    "type": "long"
+   },
+   "default.api.timeout.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "enable.auto.commit": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "enable.metrics.push": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "exclude.internal.topics": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "fetch.max.bytes": {
+    "default": "52428800 (50 mebibytes)",
+    "type": "int"
+   },
+   "fetch.max.wait.ms": {
+    "default": "500",
+    "type": "int"
+   },
+   "fetch.min.bytes": {
+    "default": "1",
+    "type": "int"
+   },
+   "group.id": {
+    "default": "null",
+    "type": "string"
+   },
+   "group.instance.id": {
+    "default": "null",
+    "type": "string"
+   },
+   "group.protocol": {
+    "default": "classic",
+    "type": "string"
+   },
+   "group.remote.assignor": {
+    "default": "null",
+    "type": "string"
+   },
+   "heartbeat.interval.ms": {
+    "default": "3000 (3 seconds)",
+    "type": "int"
+   },
+   "interceptor.classes": {
+    "default": "",
+    "type": "list"
+   },
+   "isolation.level": {
+    "default": "read_uncommitted",
+    "type": "string"
+   },
+   "key.deserializer": {
+    "default": "",
+    "type": "class"
+   },
+   "max.partition.fetch.bytes": {
+    "default": "1048576 (1 mebibyte)",
+    "type": "int"
+   },
+   "max.poll.interval.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "int"
+   },
+   "max.poll.records": {
+    "default": "500",
+    "type": "int"
+   },
+   "metadata.cluster.check.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "metadata.max.age.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.rebootstrap.trigger.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.strategy": {
+    "default": "rebootstrap",
+    "type": "string"
+   },
+   "metric.reporters": {
+    "default": "org.apache.kafka.common.metrics.JmxReporter",
+    "type": "list"
+   },
+   "metrics.num.samples": {
+    "default": "2",
+    "type": "int"
+   },
+   "metrics.recording.level": {
+    "default": "INFO",
+    "type": "string"
+   },
+   "metrics.sample.window.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "partition.assignment.strategy": {
+    "default": "class org.apache.kafka.clients.consumer.RangeAssignor,class org.apache.kafka.clients.consumer.CooperativeStickyAssignor",
+    "type": "list"
+   },
+   "receive.buffer.bytes": {
+    "default": "65536 (64 kibibytes)",
+    "type": "int"
+   },
+   "reconnect.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "reconnect.backoff.ms": {
+    "default": "50",
+    "type": "long"
+   },
+   "request.timeout.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "int"
+   },
+   "retry.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.client.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.jaas.config": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.kerberos.kinit.cmd": {
+    "default": "/usr/bin/kinit",
+    "type": "string"
+   },
+   "sasl.kerberos.min.time.before.relogin": {
+    "default": "60000",
+    "type": "long"
+   },
+   "sasl.kerberos.service.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.kerberos.ticket.renew.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.kerberos.ticket.renew.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.connect.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.read.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.refresh.buffer.seconds": {
+    "default": "300",
+    "type": "short"
+   },
+   "sasl.login.refresh.min.period.seconds": {
+    "default": "60",
+    "type": "short"
+   },
+   "sasl.login.refresh.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.refresh.window.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.login.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.login.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.mechanism": {
+    "default": "GSSAPI",
+    "type": "string"
+   },
+   "sasl.oauthbearer.allow.unverified.audience": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.allow.unverified.issuer": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.algorithm": {
+    "default": "RS256",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.aud": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.exp.seconds": {
+    "default": "300",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.iss": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.jti.include": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.claim.nbf.seconds": {
+    "default": "60",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.sub": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.passphrase": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.assertion.template.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.id": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.secret": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.clock.skew.seconds": {
+    "default": "30",
+    "type": "int"
+   },
+   "sasl.oauthbearer.expected.audience": {
+    "default": "",
+    "type": "list"
+   },
+   "sasl.oauthbearer.expected.issuer": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.header.urlencode": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.jwks.endpoint.refresh.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.jwt.retriever.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever",
+    "type": "class"
+   },
+   "sasl.oauthbearer.jwt.validator.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator",
+    "type": "class"
+   },
+   "sasl.oauthbearer.scope": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.scope.claim.name": {
+    "default": "scope",
+    "type": "string"
+   },
+   "sasl.oauthbearer.sub.claim.name": {
+    "default": "sub",
+    "type": "string"
+   },
+   "sasl.oauthbearer.token.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "security.protocol": {
+    "default": "PLAINTEXT",
+    "type": "string"
+   },
+   "security.providers": {
+    "default": "null",
+    "type": "string"
+   },
+   "send.buffer.bytes": {
+    "default": "131072 (128 kibibytes)",
+    "type": "int"
+   },
+   "session.timeout.ms": {
+    "default": "45000 (45 seconds)",
+    "type": "int"
+   },
+   "share.acknowledgement.mode": {
+    "default": "implicit",
+    "type": "string"
+   },
+   "share.acquire.mode": {
+    "default": "BATCH_OPTIMIZED",
+    "type": "string"
+   },
+   "socket.connection.setup.timeout.max.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "socket.connection.setup.timeout.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "ssl.cipher.suites": {
+    "default": "",
+    "type": "list"
+   },
+   "ssl.enabled.protocols": {
+    "default": "TLSv1.2,TLSv1.3",
+    "type": "list"
+   },
+   "ssl.endpoint.identification.algorithm": {
+    "default": "https",
+    "type": "string"
+   },
+   "ssl.engine.factory.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "ssl.key.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keymanager.algorithm": {
+    "default": "SunX509",
+    "type": "string"
+   },
+   "ssl.keystore.certificate.chain": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.key": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.keystore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "ssl.protocol": {
+    "default": "TLSv1.3",
+    "type": "string"
+   },
+   "ssl.provider": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.secure.random.implementation": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.trustmanager.algorithm": {
+    "default": "PKIX",
+    "type": "string"
+   },
+   "ssl.truststore.certificates": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.truststore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "value.deserializer": {
+    "default": "",
+    "type": "class"
+   }
+  },
+  "admin": {
+   "bootstrap.controllers": {
+    "default": "",
+    "type": "list"
+   },
+   "bootstrap.resolve.timeout.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "bootstrap.servers": {
+    "default": "",
+    "type": "list"
+   },
+   "client.dns.lookup": {
+    "default": "use_all_dns_ips",
+    "type": "string"
+   },
+   "client.id": {
+    "default": "",
+    "type": "string"
+   },
+   "config.providers": {
+    "default": "",
+    "type": "list"
+   },
+   "connections.max.idle.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "default.api.timeout.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "enable.metrics.push": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "metadata.cluster.check.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "metadata.max.age.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.rebootstrap.trigger.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.strategy": {
+    "default": "rebootstrap",
+    "type": "string"
+   },
+   "metric.reporters": {
+    "default": "org.apache.kafka.common.metrics.JmxReporter",
+    "type": "list"
+   },
+   "metrics.num.samples": {
+    "default": "2",
+    "type": "int"
+   },
+   "metrics.recording.level": {
+    "default": "INFO",
+    "type": "string"
+   },
+   "metrics.sample.window.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "receive.buffer.bytes": {
+    "default": "65536 (64 kibibytes)",
+    "type": "int"
+   },
+   "reconnect.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "reconnect.backoff.ms": {
+    "default": "50",
+    "type": "long"
+   },
+   "request.timeout.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "int"
+   },
+   "retries": {
+    "default": "2147483647",
+    "type": "int"
+   },
+   "retry.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.client.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.jaas.config": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.kerberos.kinit.cmd": {
+    "default": "/usr/bin/kinit",
+    "type": "string"
+   },
+   "sasl.kerberos.min.time.before.relogin": {
+    "default": "60000",
+    "type": "long"
+   },
+   "sasl.kerberos.service.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.kerberos.ticket.renew.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.kerberos.ticket.renew.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.connect.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.read.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.refresh.buffer.seconds": {
+    "default": "300",
+    "type": "short"
+   },
+   "sasl.login.refresh.min.period.seconds": {
+    "default": "60",
+    "type": "short"
+   },
+   "sasl.login.refresh.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.refresh.window.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.login.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.login.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.mechanism": {
+    "default": "GSSAPI",
+    "type": "string"
+   },
+   "sasl.oauthbearer.allow.unverified.audience": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.allow.unverified.issuer": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.algorithm": {
+    "default": "RS256",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.aud": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.exp.seconds": {
+    "default": "300",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.iss": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.jti.include": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.claim.nbf.seconds": {
+    "default": "60",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.sub": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.passphrase": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.assertion.template.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.id": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.secret": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.clock.skew.seconds": {
+    "default": "30",
+    "type": "int"
+   },
+   "sasl.oauthbearer.expected.audience": {
+    "default": "",
+    "type": "list"
+   },
+   "sasl.oauthbearer.expected.issuer": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.header.urlencode": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.jwks.endpoint.refresh.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.jwt.retriever.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever",
+    "type": "class"
+   },
+   "sasl.oauthbearer.jwt.validator.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator",
+    "type": "class"
+   },
+   "sasl.oauthbearer.scope": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.scope.claim.name": {
+    "default": "scope",
+    "type": "string"
+   },
+   "sasl.oauthbearer.sub.claim.name": {
+    "default": "sub",
+    "type": "string"
+   },
+   "sasl.oauthbearer.token.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "security.protocol": {
+    "default": "PLAINTEXT",
+    "type": "string"
+   },
+   "security.providers": {
+    "default": "null",
+    "type": "string"
+   },
+   "send.buffer.bytes": {
+    "default": "131072 (128 kibibytes)",
+    "type": "int"
+   },
+   "socket.connection.setup.timeout.max.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "socket.connection.setup.timeout.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "ssl.cipher.suites": {
+    "default": "",
+    "type": "list"
+   },
+   "ssl.enabled.protocols": {
+    "default": "TLSv1.2,TLSv1.3",
+    "type": "list"
+   },
+   "ssl.endpoint.identification.algorithm": {
+    "default": "https",
+    "type": "string"
+   },
+   "ssl.engine.factory.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "ssl.key.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keymanager.algorithm": {
+    "default": "SunX509",
+    "type": "string"
+   },
+   "ssl.keystore.certificate.chain": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.key": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.keystore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "ssl.protocol": {
+    "default": "TLSv1.3",
+    "type": "string"
+   },
+   "ssl.provider": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.secure.random.implementation": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.trustmanager.algorithm": {
+    "default": "PKIX",
+    "type": "string"
+   },
+   "ssl.truststore.certificates": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.truststore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.type": {
+    "default": "JKS",
+    "type": "string"
+   }
+  },
+  "connect_worker": {
+   "access.control.allow.methods": {
+    "default": "",
+    "type": "string"
+   },
+   "access.control.allow.origin": {
+    "default": "",
+    "type": "string"
+   },
+   "admin.listeners": {
+    "default": "null",
+    "type": "list"
+   },
+   "bootstrap.resolve.timeout.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "bootstrap.servers": {
+    "default": "",
+    "type": "list"
+   },
+   "client.dns.lookup": {
+    "default": "use_all_dns_ips",
+    "type": "string"
+   },
+   "client.id": {
+    "default": "",
+    "type": "string"
+   },
+   "config.providers": {
+    "default": "",
+    "type": "list"
+   },
+   "config.storage.replication.factor": {
+    "default": "3",
+    "type": "short"
+   },
+   "config.storage.topic": {
+    "default": "",
+    "type": "string"
+   },
+   "connect.protocol": {
+    "default": "sessioned",
+    "type": "string"
+   },
+   "connections.max.idle.ms": {
+    "default": "540000 (9 minutes)",
+    "type": "long"
+   },
+   "connector.client.config.override.policy": {
+    "default": "All",
+    "type": "string"
+   },
+   "exactly.once.source.support": {
+    "default": "disabled",
+    "type": "string"
+   },
+   "group.id": {
+    "default": "",
+    "type": "string"
+   },
+   "header.converter": {
+    "default": "org.apache.kafka.connect.storage.SimpleHeaderConverter",
+    "type": "class"
+   },
+   "header.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "heartbeat.interval.ms": {
+    "default": "3000 (3 seconds)",
+    "type": "int"
+   },
+   "inter.worker.key.generation.algorithm": {
+    "default": "HmacSHA256",
+    "type": "string"
+   },
+   "inter.worker.key.size": {
+    "default": "null",
+    "type": "int"
+   },
+   "inter.worker.key.ttl.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "int"
+   },
+   "inter.worker.signature.algorithm": {
+    "default": "HmacSHA256",
+    "type": "string"
+   },
+   "inter.worker.verification.algorithms": {
+    "default": "HmacSHA256",
+    "type": "list"
+   },
+   "internal.topics.automatic.creation.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "key.converter": {
+    "default": "",
+    "type": "class"
+   },
+   "key.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "listeners": {
+    "default": "http://:8083",
+    "type": "list"
+   },
+   "metadata.cluster.check.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "metadata.max.age.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.rebootstrap.trigger.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.strategy": {
+    "default": "rebootstrap",
+    "type": "string"
+   },
+   "metric.reporters": {
+    "default": "org.apache.kafka.common.metrics.JmxReporter",
+    "type": "list"
+   },
+   "metrics.num.samples": {
+    "default": "2",
+    "type": "int"
+   },
+   "metrics.recording.level": {
+    "default": "INFO",
+    "type": "string"
+   },
+   "metrics.sample.window.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "offset.flush.interval.ms": {
+    "default": "60000 (1 minute)",
+    "type": "long"
+   },
+   "offset.flush.timeout.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "long"
+   },
+   "offset.storage.partitions": {
+    "default": "25",
+    "type": "int"
+   },
+   "offset.storage.replication.factor": {
+    "default": "3",
+    "type": "short"
+   },
+   "offset.storage.topic": {
+    "default": "",
+    "type": "string"
+   },
+   "plugin.discovery": {
+    "default": "hybrid_warn",
+    "type": "string"
+   },
+   "plugin.path": {
+    "default": "null",
+    "type": "list"
+   },
+   "rebalance.timeout.ms": {
+    "default": "60000 (1 minute)",
+    "type": "int"
+   },
+   "receive.buffer.bytes": {
+    "default": "32768 (32 kibibytes)",
+    "type": "int"
+   },
+   "reconnect.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "reconnect.backoff.ms": {
+    "default": "50",
+    "type": "long"
+   },
+   "request.timeout.ms": {
+    "default": "40000 (40 seconds)",
+    "type": "int"
+   },
+   "response.http.headers.config": {
+    "default": "",
+    "type": "string"
+   },
+   "rest.advertised.host.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "rest.advertised.listener": {
+    "default": "null",
+    "type": "string"
+   },
+   "rest.advertised.port": {
+    "default": "null",
+    "type": "int"
+   },
+   "rest.extension.classes": {
+    "default": "",
+    "type": "list"
+   },
+   "retry.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.client.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.jaas.config": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.kerberos.kinit.cmd": {
+    "default": "/usr/bin/kinit",
+    "type": "string"
+   },
+   "sasl.kerberos.min.time.before.relogin": {
+    "default": "60000",
+    "type": "long"
+   },
+   "sasl.kerberos.service.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.kerberos.ticket.renew.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.kerberos.ticket.renew.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.callback.handler.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "sasl.login.connect.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.read.timeout.ms": {
+    "default": "null",
+    "type": "int"
+   },
+   "sasl.login.refresh.buffer.seconds": {
+    "default": "300",
+    "type": "short"
+   },
+   "sasl.login.refresh.min.period.seconds": {
+    "default": "60",
+    "type": "short"
+   },
+   "sasl.login.refresh.window.factor": {
+    "default": "0.8",
+    "type": "double"
+   },
+   "sasl.login.refresh.window.jitter": {
+    "default": "0.05",
+    "type": "double"
+   },
+   "sasl.login.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.login.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.mechanism": {
+    "default": "GSSAPI",
+    "type": "string"
+   },
+   "sasl.oauthbearer.allow.unverified.audience": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.allow.unverified.issuer": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.algorithm": {
+    "default": "RS256",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.aud": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.exp.seconds": {
+    "default": "300",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.iss": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.claim.jti.include": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.assertion.claim.nbf.seconds": {
+    "default": "60",
+    "type": "int"
+   },
+   "sasl.oauthbearer.assertion.claim.sub": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.assertion.private.key.passphrase": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.assertion.template.file": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.id": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.client.credentials.client.secret": {
+    "default": "null",
+    "type": "password"
+   },
+   "sasl.oauthbearer.clock.skew.seconds": {
+    "default": "30",
+    "type": "int"
+   },
+   "sasl.oauthbearer.expected.audience": {
+    "default": "",
+    "type": "list"
+   },
+   "sasl.oauthbearer.expected.issuer": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.header.urlencode": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "sasl.oauthbearer.jwks.endpoint.refresh.ms": {
+    "default": "3600000 (1 hour)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "sasl.oauthbearer.jwks.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.jwt.retriever.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever",
+    "type": "class"
+   },
+   "sasl.oauthbearer.jwt.validator.class": {
+    "default": "org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator",
+    "type": "class"
+   },
+   "sasl.oauthbearer.scope": {
+    "default": "null",
+    "type": "string"
+   },
+   "sasl.oauthbearer.scope.claim.name": {
+    "default": "scope",
+    "type": "string"
+   },
+   "sasl.oauthbearer.sub.claim.name": {
+    "default": "sub",
+    "type": "string"
+   },
+   "sasl.oauthbearer.token.endpoint.url": {
+    "default": "null",
+    "type": "string"
+   },
+   "scheduled.rebalance.max.delay.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "int"
+   },
+   "security.protocol": {
+    "default": "PLAINTEXT",
+    "type": "string"
+   },
+   "send.buffer.bytes": {
+    "default": "131072 (128 kibibytes)",
+    "type": "int"
+   },
+   "session.timeout.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "int"
+   },
+   "socket.connection.setup.timeout.max.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "socket.connection.setup.timeout.ms": {
+    "default": "10000 (10 seconds)",
+    "type": "long"
+   },
+   "ssl.cipher.suites": {
+    "default": "",
+    "type": "list"
+   },
+   "ssl.client.auth": {
+    "default": "none",
+    "type": "string"
+   },
+   "ssl.enabled.protocols": {
+    "default": "TLSv1.2,TLSv1.3",
+    "type": "list"
+   },
+   "ssl.endpoint.identification.algorithm": {
+    "default": "https",
+    "type": "string"
+   },
+   "ssl.engine.factory.class": {
+    "default": "null",
+    "type": "class"
+   },
+   "ssl.key.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keymanager.algorithm": {
+    "default": "SunX509",
+    "type": "string"
+   },
+   "ssl.keystore.certificate.chain": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.key": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.keystore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.keystore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "ssl.protocol": {
+    "default": "TLSv1.3",
+    "type": "string"
+   },
+   "ssl.provider": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.secure.random.implementation": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.trustmanager.algorithm": {
+    "default": "PKIX",
+    "type": "string"
+   },
+   "ssl.truststore.certificates": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.location": {
+    "default": "null",
+    "type": "string"
+   },
+   "ssl.truststore.password": {
+    "default": "null",
+    "type": "password"
+   },
+   "ssl.truststore.type": {
+    "default": "JKS",
+    "type": "string"
+   },
+   "status.storage.partitions": {
+    "default": "5",
+    "type": "int"
+   },
+   "status.storage.replication.factor": {
+    "default": "3",
+    "type": "short"
+   },
+   "status.storage.topic": {
+    "default": "",
+    "type": "string"
+   },
+   "task.shutdown.graceful.timeout.ms": {
+    "default": "5000 (5 seconds)",
+    "type": "long"
+   },
+   "topic.creation.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "topic.tracking.allow.reset": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "topic.tracking.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "value.converter": {
+    "default": "",
+    "type": "class"
+   },
+   "value.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "worker.sync.timeout.ms": {
+    "default": "3000 (3 seconds)",
+    "type": "int"
+   },
+   "worker.unsync.backoff.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "int"
+   }
+  },
+  "connect_source": {
+   "config.action.reload": {
+    "default": "restart",
+    "type": "string"
+   },
+   "connector.class": {
+    "default": "",
+    "type": "string"
+   },
+   "connector.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "errors.log.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "errors.log.include.messages": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "errors.retry.delay.max.ms": {
+    "default": "60000 (1 minute)",
+    "type": "long"
+   },
+   "errors.retry.timeout": {
+    "default": "0",
+    "type": "long"
+   },
+   "errors.tolerance": {
+    "default": "none",
+    "type": "string"
+   },
+   "exactly.once.support": {
+    "default": "requested",
+    "type": "string"
+   },
+   "header.converter": {
+    "default": "null",
+    "type": "class"
+   },
+   "header.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "key.converter": {
+    "default": "null",
+    "type": "class"
+   },
+   "key.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "name": {
+    "default": "",
+    "type": "string"
+   },
+   "offsets.storage.topic": {
+    "default": "null",
+    "type": "string"
+   },
+   "predicates": {
+    "default": "",
+    "type": "list"
+   },
+   "tasks.max": {
+    "default": "1",
+    "type": "int"
+   },
+   "tasks.max.enforce": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "topic.creation.groups": {
+    "default": "",
+    "type": "list"
+   },
+   "transaction.boundary": {
+    "default": "poll",
+    "type": "string"
+   },
+   "transaction.boundary.interval.ms": {
+    "default": "null",
+    "type": "long"
+   },
+   "transforms": {
+    "default": "",
+    "type": "list"
+   },
+   "value.converter": {
+    "default": "null",
+    "type": "class"
+   },
+   "value.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   }
+  },
+  "connect_sink": {
+   "config.action.reload": {
+    "default": "restart",
+    "type": "string"
+   },
+   "connector.class": {
+    "default": "",
+    "type": "string"
+   },
+   "connector.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "errors.deadletterqueue.context.headers.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "errors.deadletterqueue.topic.name": {
+    "default": "",
+    "type": "string"
+   },
+   "errors.deadletterqueue.topic.replication.factor": {
+    "default": "3",
+    "type": "short"
+   },
+   "errors.log.enable": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "errors.log.include.messages": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "errors.retry.delay.max.ms": {
+    "default": "60000 (1 minute)",
+    "type": "long"
+   },
+   "errors.retry.timeout": {
+    "default": "0",
+    "type": "long"
+   },
+   "errors.tolerance": {
+    "default": "none",
+    "type": "string"
+   },
+   "header.converter": {
+    "default": "null",
+    "type": "class"
+   },
+   "header.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "key.converter": {
+    "default": "null",
+    "type": "class"
+   },
+   "key.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   },
+   "name": {
+    "default": "",
+    "type": "string"
+   },
+   "predicates": {
+    "default": "",
+    "type": "list"
+   },
+   "tasks.max": {
+    "default": "1",
+    "type": "int"
+   },
+   "tasks.max.enforce": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "topics": {
+    "default": "",
+    "type": "list"
+   },
+   "topics.regex": {
+    "default": "",
+    "type": "string"
+   },
+   "transforms": {
+    "default": "",
+    "type": "list"
+   },
+   "value.converter": {
+    "default": "null",
+    "type": "class"
+   },
+   "value.converter.plugin.version": {
+    "default": "null",
+    "type": "string"
+   }
+  },
+  "streams": {
+   "acceptable.recovery.lag": {
+    "default": "10000",
+    "type": "long"
+   },
+   "allow.os.group.write.access": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "application.id": {
+    "default": "",
+    "type": "string"
+   },
+   "application.server": {
+    "default": "",
+    "type": "string"
+   },
+   "bootstrap.servers": {
+    "default": "",
+    "type": "list"
+   },
+   "buffered.records.per.partition": {
+    "default": "1000",
+    "type": "int"
+   },
+   "built.in.metrics.version": {
+    "default": "latest",
+    "type": "string"
+   },
+   "cache.max.bytes.buffering": {
+    "default": "10485760",
+    "type": "long"
+   },
+   "client.id": {
+    "default": "<application.id>-<random-UUID>",
+    "type": "string"
+   },
+   "commit.interval.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "config.providers": {
+    "default": "",
+    "type": "list"
+   },
+   "connections.max.idle.ms": {
+    "default": "540000 (9 minutes)",
+    "type": "long"
+   },
+   "default.client.supplier": {
+    "default": "org.apache.kafka.streams.processor.internals.DefaultKafkaClientSupplier",
+    "type": "class"
+   },
+   "default.deserialization.exception.handler": {
+    "default": "org.apache.kafka.streams.errors.LogAndFailExceptionHandler",
+    "type": "class"
+   },
+   "default.dsl.store": {
+    "default": "rocksDB",
+    "type": "string"
+   },
+   "default.interactive.query.isolation.level": {
+    "default": "READ_UNCOMMITTED",
+    "type": "string"
+   },
+   "default.key.serde": {
+    "default": "null",
+    "type": "class"
+   },
+   "default.list.key.serde.inner": {
+    "default": "null",
+    "type": "class"
+   },
+   "default.list.key.serde.type": {
+    "default": "null",
+    "type": "class"
+   },
+   "default.list.value.serde.inner": {
+    "default": "null",
+    "type": "class"
+   },
+   "default.list.value.serde.type": {
+    "default": "null",
+    "type": "class"
+   },
+   "default.production.exception.handler": {
+    "default": "org.apache.kafka.streams.errors.DefaultProductionExceptionHandler",
+    "type": "class"
+   },
+   "default.timestamp.extractor": {
+    "default": "org.apache.kafka.streams.processor.FailOnInvalidTimestamp",
+    "type": "class"
+   },
+   "default.value.serde": {
+    "default": "null",
+    "type": "class"
+   },
+   "deserialization.exception.handler": {
+    "default": "org.apache.kafka.streams.errors.LogAndFailExceptionHandler",
+    "type": "class"
+   },
+   "dsl.store.format": {
+    "default": "DEFAULT",
+    "type": "string"
+   },
+   "dsl.store.suppliers.class": {
+    "default": "org.apache.kafka.streams.state.BuiltInDslStoreSuppliers$RocksDBDslStoreSuppliers",
+    "type": "class"
+   },
+   "enable.metrics.push": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "enable.transactional.statestores": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "ensure.explicit.internal.resource.naming": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "errors.dead.letter.queue.topic.name": {
+    "default": "null",
+    "type": "string"
+   },
+   "group.protocol": {
+    "default": "classic",
+    "type": "string"
+   },
+   "log.summary.interval.ms": {
+    "default": "120000 (2 minutes)",
+    "type": "long"
+   },
+   "max.task.idle.ms": {
+    "default": "0",
+    "type": "long"
+   },
+   "max.warmup.replicas": {
+    "default": "2",
+    "type": "int"
+   },
+   "metadata.cluster.check.enable": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "metadata.max.age.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.rebootstrap.trigger.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "metadata.recovery.strategy": {
+    "default": "rebootstrap",
+    "type": "string"
+   },
+   "metric.reporters": {
+    "default": "org.apache.kafka.common.metrics.JmxReporter",
+    "type": "list"
+   },
+   "metrics.num.samples": {
+    "default": "2",
+    "type": "int"
+   },
+   "metrics.recording.level": {
+    "default": "INFO",
+    "type": "string"
+   },
+   "metrics.sample.window.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "num.standby.replicas": {
+    "default": "0",
+    "type": "int"
+   },
+   "num.stream.threads": {
+    "default": "1",
+    "type": "int"
+   },
+   "poll.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "probing.rebalance.interval.ms": {
+    "default": "600000 (10 minutes)",
+    "type": "long"
+   },
+   "processing.exception.handler": {
+    "default": "org.apache.kafka.streams.errors.LogAndFailProcessingExceptionHandler",
+    "type": "class"
+   },
+   "processing.exception.handler.global.enabled": {
+    "default": "false",
+    "type": "boolean"
+   },
+   "processing.guarantee": {
+    "default": "at_least_once",
+    "type": "string"
+   },
+   "processor.wrapper.class": {
+    "default": "org.apache.kafka.streams.processor.internals.NoOpProcessorWrapper",
+    "type": "class"
+   },
+   "production.exception.handler": {
+    "default": "org.apache.kafka.streams.errors.DefaultProductionExceptionHandler",
+    "type": "class"
+   },
+   "rack.aware.assignment.non_overlap_cost": {
+    "default": "null",
+    "type": "int"
+   },
+   "rack.aware.assignment.strategy": {
+    "default": "none",
+    "type": "string"
+   },
+   "rack.aware.assignment.tags": {
+    "default": "",
+    "type": "list"
+   },
+   "rack.aware.assignment.traffic_cost": {
+    "default": "null",
+    "type": "int"
+   },
+   "receive.buffer.bytes": {
+    "default": "32768 (32 kibibytes)",
+    "type": "int"
+   },
+   "reconnect.backoff.max.ms": {
+    "default": "1000 (1 second)",
+    "type": "long"
+   },
+   "reconnect.backoff.ms": {
+    "default": "50",
+    "type": "long"
+   },
+   "repartition.purge.interval.ms": {
+    "default": "30000 (30 seconds)",
+    "type": "long"
+   },
+   "replication.factor": {
+    "default": "-1",
+    "type": "int"
+   },
+   "request.timeout.ms": {
+    "default": "40000 (40 seconds)",
+    "type": "int"
+   },
+   "retry.backoff.ms": {
+    "default": "100",
+    "type": "long"
+   },
+   "rocksdb.config.setter": {
+    "default": "null",
+    "type": "class"
+   },
+   "security.protocol": {
+    "default": "PLAINTEXT",
+    "type": "string"
+   },
+   "send.buffer.bytes": {
+    "default": "131072 (128 kibibytes)",
+    "type": "int"
+   },
+   "state.cleanup.delay.ms": {
+    "default": "600000 (10 minutes)",
+    "type": "long"
+   },
+   "state.cleanup.dir.max.age.ms": {
+    "default": "-1",
+    "type": "long"
+   },
+   "state.dir": {
+    "default": "${java.io.tmpdir}",
+    "type": "string"
+   },
+   "statestore.cache.max.bytes": {
+    "default": "10485760 (10 mebibytes)",
+    "type": "long"
+   },
+   "statestore.uncommitted.max.bytes": {
+    "default": "67108864 (64 mebibytes)",
+    "type": "long"
+   },
+   "task.assignor.class": {
+    "default": "null",
+    "type": "string"
+   },
+   "task.timeout.ms": {
+    "default": "300000 (5 minutes)",
+    "type": "long"
+   },
+   "topology.description.push.enabled": {
+    "default": "true",
+    "type": "boolean"
+   },
+   "topology.optimization": {
+    "default": "none",
+    "type": "string"
+   },
+   "upgrade.from": {
+    "default": "null",
+    "type": "string"
+   },
+   "window.size.ms": {
+    "default": "null",
+    "type": "long"
+   },
+   "windowed.inner.class.serde": {
+    "default": "null",
+    "type": "string"
+   },
+   "windowstore.changelog.additional.retention.ms": {
+    "default": "86400000 (1 day)",
+    "type": "long"
+   }
+  }
+ }
+}

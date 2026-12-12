@@ -1,0 +1,33 @@
+name: Check defaults against the docs
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday: download the docs again
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download the latest docs (scheduled and manual runs)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 tools/fetch_defaults.py
+          git diff --stat -- data/
+      - name: Check every stated default
+        run: python3 tools/check_defaults.py
+      - name: Fail if the docs changed since the saved copy
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          # Ignore the fetch date; any other change means the docs moved on.
+          if git diff -- data/ | grep '^[-+] ' | grep -v '"fetched"' | grep -q .; then
+            echo "The documentation defaults changed. Run tools/fetch_defaults.py locally, review, and commit data/."
+            git diff -- data/ | grep '^[-+] ' | grep -v '"fetched"' | head -50
+            exit 1
+          fi
